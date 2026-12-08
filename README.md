@@ -3,7 +3,7 @@
 **AlphaBot** - an AI chatbot written in pure Java with a chat-style Swing GUI and a console mode.
 Built as **Task 3** of the CodeAlpha Java Programming Internship.
 
-![AlphaBot explaining polymorphism](screenshots/chat.png)
+![AlphaBot explaining polymorphism](screenshots/AlphaBot_Glimpse.png)
 ![AlphaBot answering about the latest AI models](screenshots/chat-ai-models.png)
 
 ## What it does
