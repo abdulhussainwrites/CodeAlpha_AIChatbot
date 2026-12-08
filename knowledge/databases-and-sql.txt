@@ -1,0 +1,97 @@
+# Databases and SQL basics (useful for JDBC, Spring and Hibernate)
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is a database and what is SQL?
+ALT: what is a database
+ALT: what is sql
+ALT: what is a dbms
+ALT: what is mysql
+ALT: basic sql commands
+ALT: what is a primary key and foreign key
+ALT: what is crud
+A:
+A **database** is an organised collection of data that programs can store, search and update efficiently. A **DBMS** (database management system) such as **MySQL, PostgreSQL, Oracle, SQL Server or SQLite** manages it. In a **relational database** data lives in **tables** (rows = records, columns = fields).
+
+**SQL (Structured Query Language)** is the language used to talk to relational databases.
+```sql
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    marks INT
+);
+
+INSERT INTO students (name, marks) VALUES ('Ali', 85);         -- Create
+SELECT name, marks FROM students WHERE marks > 70 ORDER BY marks DESC;   -- Read
+UPDATE students SET marks = 90 WHERE name = 'Ali';              -- Update
+DELETE FROM students WHERE id = 3;                              -- Delete
+```
+These four operations are called **CRUD**.
+
+**Keys**
+- **Primary key**: uniquely identifies each row (no duplicates, no null).
+- **Foreign key**: a column that points to the primary key of another table, linking them.
+
+**Useful clauses**: `WHERE` (filter), `ORDER BY`, `GROUP BY` with `COUNT/SUM/AVG/MAX/MIN`, `HAVING` (filter groups), `LIMIT`.
+**Constraints**: NOT NULL, UNIQUE, CHECK, DEFAULT.
+In Java you use JDBC, or Hibernate/JPA, to run SQL from your programs. Ask me "what is JDBC".
+===
+
+Q: What are SQL joins and normalization?
+ALT: explain sql joins
+ALT: inner join vs left join
+ALT: what is normalization
+ALT: what is an index in a database
+ALT: what are acid properties
+ALT: what is a transaction in a database
+A:
+**Joins** combine rows from two tables using a related column.
+```sql
+SELECT s.name, c.title
+FROM students s
+INNER JOIN courses c ON s.course_id = c.id;
+```
+- **INNER JOIN**: only rows that match in both tables.
+- **LEFT JOIN**: all rows from the left table plus matches (nulls if none).
+- **RIGHT JOIN**: all rows from the right table plus matches.
+- **FULL OUTER JOIN**: all rows from both.
+
+**Normalization** organises tables to remove duplicate data: 1NF (atomic values, no repeating groups), 2NF (no partial dependence on a composite key), 3NF (no dependence between non-key columns). Benefit: less duplication and fewer update mistakes.
+
+**Index**: a lookup structure (usually a B-tree) that makes searches fast, like a book's index; it speeds up reads but slows writes slightly and uses space.
+
+**Transactions and ACID**: a transaction is a group of operations that succeed or fail together.
+- **A**tomicity: all or nothing.
+- **C**onsistency: data stays valid.
+- **I**solation: concurrent transactions do not disturb each other.
+- **D**urability: committed data survives crashes.
+```sql
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+COMMIT;      -- or ROLLBACK;
+```
+===
+
+Q: What is the difference between SQL and NoSQL databases?
+ALT: sql vs nosql
+ALT: what is mongodb
+ALT: what is a nosql database
+ALT: which database should i use
+ALT: what is redis
+A:
+| | SQL (relational) | NoSQL |
+| Data model | Tables with rows and columns | Documents, key-value, graph or column families |
+| Schema | Fixed, defined first | Flexible |
+| Query language | SQL | Varies by database |
+| Strength | Complex queries, joins, strong consistency (ACID) | Easy scaling, flexible data, high speed |
+| Examples | MySQL, PostgreSQL, Oracle | MongoDB, Redis, Cassandra, Neo4j |
+
+**NoSQL types**
+- **Document**: JSON-like documents (MongoDB).
+- **Key-value**: fast lookup by key, great for caching (Redis).
+- **Column-family**: huge write-heavy datasets (Cassandra).
+- **Graph**: relationships (Neo4j).
+
+**How to choose**: use SQL when your data is structured and relationships matter (banking, e-commerce orders). Use NoSQL for flexible or fast-changing data, large scale, caching or real-time features. Many apps use both.
+Java works with all of them: JDBC and JPA for SQL, and Spring Data (MongoDB, Redis) or native drivers for NoSQL.
+===

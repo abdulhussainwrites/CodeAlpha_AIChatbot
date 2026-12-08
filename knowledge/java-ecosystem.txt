@@ -1,0 +1,523 @@
+# Java memory, design patterns, GUI, frameworks, tools and modern features
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: How does Java memory management and garbage collection work?
+ALT: what is garbage collection in java
+ALT: what is the difference between stack and heap memory
+ALT: what is metaspace
+ALT: what causes memory leaks in java
+ALT: what are the types of garbage collectors
+ALT: explain jvm memory model
+A:
+The JVM divides memory into areas.
+
+- **Stack**: one per thread. Holds method calls, local variables and references. Fast; freed automatically when a method ends. Too deep recursion causes `StackOverflowError`.
+- **Heap**: shared by all threads; ALL objects live here. Cleaned by the garbage collector. A full heap causes `OutOfMemoryError`.
+- **Metaspace** (Java 8+, replaced PermGen): class metadata, in native memory.
+- **PC register and native method stack**: bookkeeping for each thread.
+
+**Garbage Collection (GC)** automatically frees objects that can no longer be reached from any variable.
+```java
+String s = new String("hello");   // object on heap, reference 's' on stack
+s = null;                          // object is now unreachable -> eligible for GC
+```
+**Generational heap**: new objects start in the **Young generation** (Eden and Survivor spaces). Objects that survive several minor collections move to the **Old generation**. Most objects die young, so this is efficient.
+
+**Collectors**: Serial, Parallel, **G1** (default since Java 9, balanced), **ZGC** and Shenandoah (very low pause times for large heaps).
+
+**Memory leaks** happen when objects stay referenced though no longer needed: static collections that keep growing, unclosed resources, listeners that are never removed, bad caches. Fix with weak references, closing resources and profiling (VisualVM, JConsole).
+
+**Tuning flags**: `-Xms512m -Xmx2g`. `System.gc()` is only a hint; do not rely on it. `finalize()` is deprecated; use try-with-resources or `Cleaner`.
+===
+
+Q: What are reflection and annotations in Java?
+ALT: explain annotations with example
+ALT: what is a custom annotation
+ALT: what is reflection api
+ALT: what is override and deprecated annotation
+A:
+**Annotations** are metadata tags (starting with `@`) that give extra information to the compiler, tools or frameworks at runtime.
+
+**Built-in**: `@Override`, `@Deprecated`, `@SuppressWarnings`, `@FunctionalInterface`, `@SafeVarargs`.
+
+**Custom annotation**
+```java
+import java.lang.annotation.*;
+
+@Retention(RetentionPolicy.RUNTIME)   // keep it available at runtime
+@Target(ElementType.METHOD)           // can be put on methods
+@interface RunMe {
+    int times() default 1;
+}
+
+class Tasks {
+    @RunMe(times = 2) public void hello() { System.out.println("Hello"); }
+}
+```
+**Reflection** lets a program inspect and use classes, methods and fields at runtime, even private ones.
+```java
+Class<?> c = Tasks.class;
+Object obj = c.getDeclaredConstructor().newInstance();
+for (Method m : c.getDeclaredMethods()) {
+    RunMe r = m.getAnnotation(RunMe.class);
+    if (r != null) {
+        for (int i = 0; i < r.times(); i++) m.invoke(obj);
+    }
+}
+```
+**Where it is used**: Spring (`@Autowired`, `@RestController`), Hibernate (`@Entity`), JUnit (`@Test`), serialization libraries, dependency injection.
+**Downsides**: slower than direct calls, breaks encapsulation, and loses compile-time safety. Use it for frameworks and tools, not everyday code.
+===
+
+Q: What are design patterns in Java?
+ALT: explain singleton pattern
+ALT: what is the factory pattern
+ALT: what is the builder pattern
+ALT: what is the observer pattern
+ALT: what is the strategy pattern
+ALT: types of design patterns
+A:
+**Design patterns** are proven, reusable solutions to common design problems. There are three groups: **Creational** (creating objects), **Structural** (combining classes) and **Behavioural** (communication between objects).
+
+**Singleton** - only ONE instance of a class.
+```java
+public class Config {
+    private static final Config INSTANCE = new Config();
+    private Config() { }                        // nobody else can create one
+    public static Config getInstance() { return INSTANCE; }
+}
+```
+(An `enum` with a single constant is the safest Singleton.)
+
+**Factory** - a method decides which class to create.
+```java
+interface Shape { void draw(); }
+class ShapeFactory {
+    static Shape create(String type) {
+        return switch (type) {
+            case "circle" -> () -> System.out.println("Circle");
+            case "square" -> () -> System.out.println("Square");
+            default -> throw new IllegalArgumentException(type);
+        };
+    }
+}
+```
+**Builder** - build complex objects step by step: `new Pizza.Builder().size(12).cheese(true).build();`
+**Observer** - objects subscribe and get notified when something changes (button listeners, notifications).
+**Strategy** - swap algorithms at runtime through an interface (different payment or sorting methods; `Comparator` is a strategy).
+**Others**: Adapter, Decorator, Proxy, Facade (structural); Command, Iterator, Template Method (behavioural); Abstract Factory, Prototype (creational).
+Do not force patterns; use them when the problem actually appears. Ask me about SOLID principles too.
+===
+
+Q: What are the SOLID principles?
+ALT: explain solid principles in java
+ALT: what is single responsibility principle
+ALT: what is dependency inversion
+ALT: what is the open closed principle
+ALT: what is liskov substitution
+A:
+**SOLID** is a set of five rules for clean object-oriented design.
+
+- **S - Single Responsibility**: a class should have ONE reason to change. Do not mix saving to a file, calculating and printing in one class (like splitting `Student`, `GradeManager` and `GradeStorage`).
+- **O - Open/Closed**: open for extension, closed for modification. Add new behaviour by adding new classes, not by editing tested ones (a new `PaymentMethod` implementation instead of another `if` in old code).
+- **L - Liskov Substitution**: a child must be usable wherever its parent is expected without breaking things. A `Square` that breaks a `Rectangle`'s rules violates it.
+- **I - Interface Segregation**: many small, specific interfaces are better than one big one. Do not force a class to implement methods it does not need.
+- **D - Dependency Inversion**: depend on abstractions (interfaces), not concrete classes; inject dependencies from outside.
+
+```java
+// Dependency Inversion: OrderService depends on an interface
+interface Notifier { void send(String msg); }
+class EmailNotifier implements Notifier { public void send(String m) { /* email */ } }
+
+class OrderService {
+    private final Notifier notifier;
+    OrderService(Notifier notifier) { this.notifier = notifier; }   // injected
+    void place() { notifier.send("Order placed"); }
+}
+```
+Result: code that is easier to test, change and reuse. Spring's dependency injection is built on principle D.
+===
+
+Q: What are Swing and JavaFX in Java?
+ALT: how to create a gui in java
+ALT: what is jframe
+ALT: explain event handling in swing
+ALT: swing vs javafx
+ALT: what is actionlistener
+A:
+Java has two main toolkits for desktop GUIs.
+
+**Swing** (`javax.swing`): old but built into the JDK and still widely used. Components: `JFrame` (window), `JPanel`, `JButton`, `JLabel`, `JTextField`, `JTable`, `JComboBox`, `JOptionPane` (pop-up dialogs).
+**JavaFX**: modern UI toolkit (separate library since Java 11) with CSS styling, FXML layouts, animations and better graphics.
+
+**A complete Swing example**
+```java
+import javax.swing.*;
+
+public class Hello {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {          // run UI code on the Event Dispatch Thread
+            JFrame frame = new JFrame("Hello Swing");
+            JButton button = new JButton("Click me");
+            JLabel label = new JLabel("Waiting...");
+
+            button.addActionListener(e -> label.setText("Clicked!"));   // event handling
+
+            JPanel panel = new JPanel();
+            panel.add(button);
+            panel.add(label);
+            frame.add(panel);
+            frame.setSize(300, 150);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
+    }
+}
+```
+**Key ideas**
+- **Event handling**: a listener (ActionListener, MouseListener, KeyListener) runs when the user clicks or types.
+- **Layout managers** place components: FlowLayout, BorderLayout, GridLayout, BoxLayout, GridBagLayout.
+- **Event Dispatch Thread**: all UI changes must happen there; long tasks belong in a background thread (`SwingWorker`).
+- `JTable` uses a `TableModel` to hold its data.
+Your grade tracker, stock trading and chatbot projects all use Swing.
+===
+
+Q: What is the Spring Framework and Spring Boot?
+ALT: what is dependency injection
+ALT: what is inversion of control
+ALT: explain spring boot with example
+ALT: what are spring annotations
+ALT: what is a spring bean
+ALT: how to create a rest api in spring boot
+A:
+**Spring** is the most popular Java framework for building enterprise and web applications. Its core idea is **Inversion of Control (IoC)** with **Dependency Injection (DI)**: instead of creating the objects you need yourself, you declare them and the Spring container creates and connects ("injects") them for you.
+
+**Spring Boot** sits on top of Spring and removes the setup work: auto-configuration, an embedded Tomcat server, starter dependencies and production features. You can run a web app with `java -jar app.jar`.
+
+**Core annotations**
+- `@SpringBootApplication`: entry point.
+- `@Component`, `@Service`, `@Repository`: mark classes as managed **beans**.
+- `@Autowired` (or constructor injection): inject a bean.
+- `@RestController`, `@GetMapping`, `@PostMapping`, `@RequestBody`, `@PathVariable`: build REST APIs.
+- `@Entity`, `@Id`: database mapping (JPA).
+
+**A tiny REST API**
+```java
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) { SpringApplication.run(App.class, args); }
+}
+
+@RestController
+@RequestMapping("/students")
+class StudentController {
+    private final StudentService service;
+    StudentController(StudentService service) { this.service = service; }   // injected
+
+    @GetMapping
+    List<Student> all() { return service.findAll(); }
+
+    @GetMapping("/{id}")
+    Student one(@PathVariable int id) { return service.findById(id); }
+
+    @PostMapping
+    Student add(@RequestBody Student s) { return service.save(s); }
+}
+```
+**Typical layers**: Controller (HTTP) -> Service (business logic) -> Repository (database).
+**Other Spring projects**: Spring Data JPA, Spring Security, Spring Cloud and Spring AI.
+===
+
+Q: What are Hibernate and JPA?
+ALT: what is an orm
+ALT: what is object relational mapping
+ALT: what is spring data jpa
+ALT: explain entity annotation
+ALT: what is the difference between jpa and hibernate
+A:
+**ORM (Object-Relational Mapping)** maps Java objects to database tables so you work with objects instead of writing SQL for everything.
+
+- **JPA (Jakarta Persistence API)**: the standard specification (interfaces and annotations).
+- **Hibernate**: the most popular implementation of JPA.
+- **Spring Data JPA**: removes even more boilerplate by generating repositories.
+
+```java
+@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    private int marks;
+
+    @ManyToOne
+    private Course course;          // relationships: @OneToMany, @ManyToOne, @ManyToMany
+}
+
+public interface StudentRepository extends JpaRepository<Student, Long> {
+    List<Student> findByMarksGreaterThan(int marks);    // query generated from the method name
+}
+```
+With Spring Data you get `save()`, `findById()`, `findAll()` and `delete()` for free.
+
+**Concepts**: **Session / EntityManager** (the unit of work), **transactions**, **lazy vs eager loading**, **JPQL** (SQL-like queries on entities) and the **N+1 query problem** (loading related rows one by one - fix with join fetch).
+Hibernate is built on JDBC underneath.
+===
+
+Q: What are Maven and Gradle?
+ALT: what is a build tool
+ALT: what is pom xml
+ALT: how to add a dependency in maven
+ALT: maven vs gradle
+ALT: what is a jar file
+A:
+**Build tools** compile your code, download libraries (dependencies), run tests and package the application.
+
+**Maven** (XML): configuration lives in `pom.xml`.
+```xml
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.codealpha</groupId>
+  <artifactId>demo</artifactId>
+  <version>1.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>
+```
+Common commands: `mvn compile`, `mvn test`, `mvn package` (creates the JAR), `mvn clean`.
+Standard folders: `src/main/java`, `src/main/resources`, `src/test/java`.
+
+**Gradle** (Groovy or Kotlin script, `build.gradle`): faster, more flexible, with incremental builds.
+```
+dependencies {
+    implementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+```
+Commands: `gradle build`, `gradle test`, `gradle run`.
+
+**JAR file**: a ZIP of compiled classes. A runnable JAR has a `Main-Class` in its manifest: `java -jar app.jar`.
+Dependencies come from **Maven Central**. Maven is the classic standard; Gradle is popular for Android and large builds.
+===
+
+Q: How does unit testing with JUnit work in Java?
+ALT: what is junit
+ALT: how to write a test case in java
+ALT: what is mockito
+ALT: what is test driven development
+ALT: what are junit annotations
+A:
+**Unit testing** checks that small pieces of code (one method or class) work correctly. **JUnit 5** is the standard Java testing framework.
+
+```java
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculatorTest {
+    private Calculator calc;
+
+    @BeforeEach
+    void setUp() { calc = new Calculator(); }          // runs before each test
+
+    @Test
+    void addsTwoNumbers() {
+        assertEquals(5, calc.add(2, 3));
+    }
+
+    @Test
+    void divideByZeroThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(1, 0));
+    }
+
+    @Test
+    @DisplayName("grade is A for 95 marks")
+    void gradeA() {
+        assertEquals("A", new Student("Ali", 95).getLetterGrade());
+    }
+}
+```
+**Common annotations**: `@Test`, `@BeforeEach`, `@AfterEach`, `@BeforeAll`, `@AfterAll`, `@Disabled`, `@ParameterizedTest`.
+**Assertions**: `assertEquals`, `assertTrue`, `assertFalse`, `assertNull`, `assertNotNull`, `assertThrows`, `assertAll`.
+
+**Mockito** creates fake ("mock") dependencies so you can test a class alone:
+```java
+Notifier notifier = Mockito.mock(Notifier.class);
+new OrderService(notifier).place();
+Mockito.verify(notifier).send("Order placed");
+```
+**TDD (test-driven development)**: write a failing test first, write the minimum code to pass it, then refactor.
+Good tests are small, fast, independent and named after the behaviour they check.
+===
+
+Q: How do I call a REST API from Java using HttpClient?
+ALT: how to make an http request in java
+ALT: how to parse json in java
+ALT: what is a rest api
+ALT: what is httpclient in java 11
+ALT: what is gson or jackson
+A:
+A **REST API** is a web service that you call with HTTP requests (GET, POST, PUT, DELETE) and that usually answers with **JSON**.
+
+Since Java 11 the JDK includes `java.net.http.HttpClient`.
+```java
+import java.net.URI;
+import java.net.http.*;
+
+public class ApiDemo {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newHttpClient();
+
+        // GET
+        HttpRequest get = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/students/1"))
+                .header("Accept", "application/json")
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(get, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());     // 200 = OK
+        System.out.println(response.body());           // JSON text
+
+        // POST with a JSON body
+        HttpRequest post = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.example.com/students"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString("{\"name\":\"Ali\",\"marks\":85}"))
+                .build();
+        client.sendAsync(post, HttpResponse.BodyHandlers.ofString())
+              .thenApply(HttpResponse::body)
+              .thenAccept(System.out::println);        // asynchronous
+    }
+}
+```
+**Parsing JSON** needs a library such as **Jackson** or **Gson**:
+```java
+Gson gson = new Gson();
+Student s = gson.fromJson(response.body(), Student.class);   // JSON -> object
+String json = gson.toJson(s);                                // object -> JSON
+```
+**Status codes**: 200 OK, 201 Created, 400 Bad request, 401 Unauthorized, 404 Not found, 500 Server error. Never put secret keys in your source code; read them from environment variables.
+===
+
+Q: What are regular expressions in Java?
+ALT: how to use regex in java
+ALT: what is the pattern and matcher class
+ALT: how to validate an email in java
+A:
+A **regular expression (regex)** is a pattern for searching, validating or replacing text. Java supports it with `java.util.regex.Pattern` and `Matcher`.
+
+```java
+import java.util.regex.*;
+
+Pattern p = Pattern.compile("[a-z]+@[a-z]+\\.com");
+Matcher m = p.matcher("mail me at ali@example.com today");
+if (m.find()) {
+    System.out.println(m.group());       // ali@example.com
+}
+
+"12345".matches("\\d+");                 // true  (digits only)
+"a1b2".replaceAll("[0-9]", "#");         // a#b#
+"one, two;three".split("[,;]\\s*");      // [one, two, three]
+```
+**Common symbols**
+- `.` any character, `\d` digit, `\w` letter/digit/underscore, `\s` whitespace.
+- `*` zero or more, `+` one or more, `?` optional, `{3}` exactly three.
+- `^` start, `$` end, `[abc]` one of a, b, c, `[^abc]` none of them, `|` OR.
+- `( )` groups: `m.group(1)` returns the first group.
+
+Remember to double the backslash in Java strings: `"\\d"`. Compile a Pattern once and reuse it for speed. Regex is great for simple validation; for full email or HTML parsing use dedicated libraries.
+===
+
+Q: What is the Date and Time API in Java?
+ALT: how to get the current date and time in java
+ALT: what is localdate and localdatetime
+ALT: how to format a date in java
+ALT: what is java time package
+A:
+Java 8 introduced `java.time`, a clean and **immutable** replacement for the old `Date` and `Calendar`.
+
+**Main classes**
+- `LocalDate`: date only (2026-12-07).
+- `LocalTime`: time only.
+- `LocalDateTime`: date + time, no time zone.
+- `ZonedDateTime`: with a time zone.
+- `Instant`: a point on the timeline (machine time).
+- `Duration` (time-based amount) and `Period` (date-based amount).
+- `DateTimeFormatter`: formatting and parsing.
+
+```java
+LocalDate today = LocalDate.now();
+LocalDate birthday = LocalDate.of(2004, 5, 20);
+LocalDateTime now = LocalDateTime.now();
+
+LocalDate nextWeek = today.plusDays(7);
+boolean before = birthday.isBefore(today);
+long days = java.time.temporal.ChronoUnit.DAYS.between(birthday, today);
+Period age = Period.between(birthday, today);
+System.out.println(age.getYears() + " years");
+
+DateTimeFormatter f = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+String text = now.format(f);                       // 07-12-2026 11:56
+LocalDate parsed = LocalDate.parse("2026-12-07");
+
+ZonedDateTime india = ZonedDateTime.now(ZoneId.of("Asia/Kolkata"));
+```
+**Why better than Date**: immutable and thread-safe, months start at 1, clear separate types and a fluent API.
+===
+
+Q: What are the new features in modern Java (Java 8 to 21)?
+ALT: what is new in java 17
+ALT: what is new in java 21
+ALT: what are the features of java 8
+ALT: what is the var keyword
+ALT: what are text blocks and sealed classes
+ALT: what are lts versions of java
+ALT: what are the latest java features
+A:
+Java releases every 6 months; **LTS versions** (long-term support) are 8, 11, 17 and 21. Highlights:
+
+**Java 8 (2014)**: lambda expressions, Stream API, `Optional`, default methods in interfaces, `java.time`, method references.
+**Java 9**: modules, `List.of()` / `Map.of()`, private interface methods, JShell.
+**Java 10**: `var` for local variable type inference.
+**Java 11 (LTS)**: `HttpClient`, `String.isBlank()`, `strip()`, `repeat()`, `Files.readString()`.
+**Java 14**: switch expressions (arrow `->`).
+**Java 15**: text blocks.
+**Java 16**: records, pattern matching for `instanceof`.
+**Java 17 (LTS)**: sealed classes, strong encapsulation of JDK internals.
+**Java 21 (LTS)**: virtual threads, pattern matching for `switch`, record patterns, sequenced collections.
+
+```java
+var names = new ArrayList<String>();                 // var (10)
+
+String json = """
+        {
+          "name": "Ali",
+          "marks": 85
+        }
+        """;                                          // text block (15)
+
+record Point(int x, int y) { }                        // record (16)
+
+sealed interface Shape permits Circle, Square { }     // sealed (17)
+record Circle(double r) implements Shape { }
+record Square(double s) implements Shape { }
+
+double area(Shape s) {                                // switch patterns (21)
+    return switch (s) {
+        case Circle c -> Math.PI * c.r() * c.r();
+        case Square q -> q.s() * q.s();
+    };
+}
+```
+Most companies use Java 17 or 21 today. Learn lambdas, streams, records and the `java.time` API first.
+===

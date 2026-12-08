@@ -1,0 +1,634 @@
+# Java basics: detailed explanations with examples
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is Java?
+ALT: tell me about java programming language
+ALT: features of java
+ALT: why is java popular
+ALT: history of java
+ALT: what is java used for
+A:
+**Java** is a high-level, object-oriented, general-purpose programming language created by James Gosling at Sun Microsystems (first released in 1995, now owned by Oracle).
+
+**Main features**
+- Platform independent: Java code is compiled to bytecode that runs on any device with a JVM ("write once, run anywhere").
+- Object-oriented: programs are built from classes and objects.
+- Robust and secure: strong type checking, exception handling, automatic memory management (garbage collection) and no raw pointers.
+- Multithreaded: built-in support for doing several things at the same time.
+- Rich ecosystem: Spring, Hibernate, Maven, Gradle, JUnit and thousands of libraries.
+
+**Where Java is used**: banking and enterprise backends, REST APIs and web services, Android apps, desktop software, big-data tools (Hadoop, Kafka) and large-scale servers.
+
+**Smallest Java program**
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}
+```
+Tip: Java releases a new version every 6 months, and LTS (long-term support) versions such as Java 17 and Java 21 are the ones most companies use.
+===
+
+Q: What is the difference between JDK, JRE and JVM?
+ALT: explain jdk jre jvm
+ALT: what is jvm
+ALT: what is jdk
+ALT: what is jre
+ALT: what is the role of jvm
+ALT: what is just in time compiler jit
+A:
+These three are nested like Russian dolls: **JDK contains JRE, and JRE contains JVM**.
+
+**JVM (Java Virtual Machine)**
+- The engine that actually runs your program. It reads bytecode (.class files) and executes it on your computer.
+- Has a class loader, a bytecode verifier, an interpreter and a JIT (Just-In-Time) compiler that turns frequently used bytecode into fast machine code.
+- Manages memory and garbage collection.
+- Each operating system has its own JVM, which is why the same bytecode runs everywhere.
+
+**JRE (Java Runtime Environment)**
+- JVM + the standard class libraries (java.lang, java.util, java.io...).
+- Enough to RUN Java programs, but not to write them.
+
+**JDK (Java Development Kit)**
+- JRE + developer tools: javac (compiler), java (launcher), jar, javadoc, jdb (debugger) and more.
+- Needed to WRITE and compile Java programs.
+
+```
+JDK  = JRE + development tools (javac, jar, javadoc...)
+JRE  = JVM + core libraries
+JVM  = runs bytecode
+```
+Rule of thumb: as a developer, install the JDK. Modern JDKs ship everything together.
+===
+
+Q: How does a Java program compile and run?
+ALT: how does java work internally
+ALT: what is bytecode
+ALT: explain java compilation process
+ALT: java execution flow
+ALT: why is java platform independent
+ALT: what is write once run anywhere
+A:
+Java uses a **two-step process**: compile, then interpret/run.
+
+1. **Write** source code in a `.java` file (Hello.java).
+2. **Compile**: the `javac` compiler checks your syntax and converts the code into **bytecode**, saved as `Hello.class`. Bytecode is not machine code; it is a universal instruction set.
+3. **Load**: the JVM's class loader loads the .class file into memory.
+4. **Verify**: the bytecode verifier checks the code is safe.
+5. **Execute**: the interpreter runs bytecode line by line, while the JIT compiler converts "hot" (often used) code into native machine code for speed.
+
+```
+Hello.java --javac--> Hello.class (bytecode) --JVM--> runs on Windows / Linux / Mac
+```
+**Why platform independent?** Only the JVM is platform specific. The same .class file runs on any system that has a JVM, so you never recompile for another OS.
+
+Commands:
+```
+javac Hello.java
+java Hello
+```
+===
+
+Q: What is the structure of a Java program?
+ALT: explain public static void main
+ALT: what is the main method in java
+ALT: why is main method static
+ALT: basic structure of java program
+ALT: explain hello world program in java
+ALT: what is system.out.println
+A:
+A basic Java program has these parts:
+
+```java
+package demo;                       // 1. optional package
+
+import java.util.Scanner;           // 2. imports
+
+public class Hello {                // 3. class (file must be Hello.java)
+    public static void main(String[] args) {   // 4. entry point
+        System.out.println("Hello"); // 5. statement
+    }
+}
+```
+**Understanding `public static void main(String[] args)`**
+- `public`: the JVM must be able to call it from outside the class.
+- `static`: the JVM calls main without creating an object of the class.
+- `void`: main returns nothing.
+- `main`: the exact name the JVM looks for as the starting point.
+- `String[] args`: command-line arguments passed when running the program.
+
+**System.out.println**: `System` is a class, `out` is a static PrintStream object, `println` prints text and moves to a new line (`print` stays on the same line).
+
+Rules: the public class name must match the file name; statements end with `;`; Java is case-sensitive.
+===
+
+Q: What are the data types in Java?
+ALT: explain primitive data types
+ALT: what are primitive and non primitive data types
+ALT: how many data types in java
+ALT: what is the size of int long double in java
+ALT: what is the difference between int and integer
+A:
+Java has **8 primitive types** (stored directly) and **reference types** (store an address of an object).
+
+| Type | Size | Range / values | Default |
+| byte | 8 bit | -128 to 127 | 0 |
+| short | 16 bit | -32,768 to 32,767 | 0 |
+| int | 32 bit | about -2.1 billion to 2.1 billion | 0 |
+| long | 64 bit | about -9.2e18 to 9.2e18 (use L suffix) | 0L |
+| float | 32 bit | decimal, about 7 digits (use f suffix) | 0.0f |
+| double | 64 bit | decimal, about 15 digits | 0.0 |
+| char | 16 bit | one Unicode character, like 'A' | '\u0000' |
+| boolean | JVM dependent | true or false | false |
+
+**Reference types**: String, arrays, classes, interfaces, enums. Their default value is `null`.
+
+```java
+int age = 21;
+long population = 8_000_000_000L;
+double price = 99.99;
+float rate = 4.5f;
+char grade = 'A';
+boolean passed = true;
+String name = "Ali";      // reference type
+```
+**int vs Integer**: `int` is a primitive; `Integer` is its wrapper class (an object) that can be null and used in collections.
+===
+
+Q: What are variables and their types in Java?
+ALT: explain variable scope in java
+ALT: what is the difference between local instance and static variables
+ALT: what is a variable
+ALT: how to declare a variable in java
+A:
+A **variable** is a named box in memory that stores a value. Declare it with a type and a name.
+
+**Three kinds of variables**
+- **Local**: declared inside a method; exists only while the method runs; must be initialised before use; no default value.
+- **Instance**: declared in a class outside methods; every object gets its own copy; gets a default value.
+- **Static (class)**: declared with `static`; ONE copy shared by all objects of the class.
+
+```java
+public class Counter {
+    static int totalObjects = 0;   // static: shared
+    int count = 0;                 // instance: per object
+
+    void add() {
+        int step = 1;              // local: only inside add()
+        count += step;
+    }
+}
+```
+**Scope**: a variable is visible only inside the { } block where it is declared. 
+**Naming rules**: letters, digits, `_` and `$`; cannot start with a digit; cannot be a keyword. **Convention**: camelCase like `studentName`; constants in UPPER_CASE (`MAX_SIZE`).
+**Constants**: use `final`, e.g. `final double PI = 3.14159;`
+**var (Java 10+)**: `var list = new ArrayList<String>();` lets the compiler infer the type for local variables.
+===
+
+Q: What are the operators in Java?
+ALT: explain arithmetic relational logical operators
+ALT: what is the ternary operator
+ALT: what is the difference between and and double and
+ALT: what is operator precedence
+ALT: what are bitwise operators
+ALT: what is the difference between i++ and ++i
+A:
+Operators perform actions on values.
+
+- **Arithmetic**: `+ - * / %` (modulus gives the remainder). Note: `5 / 2` is `2` for integers; use `5 / 2.0` to get `2.5`.
+- **Relational**: `== != < > <= >=` (give true/false).
+- **Logical**: `&&` (AND), `||` (OR), `!` (NOT). `&&` and `||` are short-circuit: the right side is skipped if the answer is already known.
+- **Assignment**: `= += -= *= /= %=`
+- **Unary**: `++` and `--`. `i++` uses the value first and then adds 1 (post-increment); `++i` adds first and then uses it (pre-increment).
+- **Bitwise**: `& | ^ ~ << >> >>>` work on individual bits. `&` and `|` on booleans do NOT short-circuit.
+- **Ternary**: `condition ? valueIfTrue : valueIfFalse`
+- **instanceof**: checks an object's type.
+
+```java
+int a = 10, b = 3;
+System.out.println(a / b);          // 3
+System.out.println(a % b);          // 1
+System.out.println((double) a / b); // 3.333...
+int i = 5;
+int x = i++;   // x = 5, i = 6
+int y = ++i;   // i = 7, y = 7
+String result = (a > b) ? "a is bigger" : "b is bigger";
+```
+**Precedence** (high to low): unary, `* / %`, `+ -`, comparison, `&&`, `||`, ternary, assignment. Use brackets to be clear.
+===
+
+Q: What is type casting in Java?
+ALT: explain widening and narrowing conversion
+ALT: what is implicit and explicit casting
+ALT: what is type conversion
+ALT: what is type promotion
+A:
+**Type casting** converts a value from one data type to another.
+
+**1. Widening (automatic, safe)**: small type to bigger type. No data loss.
+`byte -> short -> int -> long -> float -> double` (char -> int too)
+
+**2. Narrowing (manual, risky)**: big type to smaller type. You must write the cast and you may lose data.
+
+```java
+int i = 100;
+double d = i;          // widening: 100.0
+
+double price = 9.99;
+int whole = (int) price;   // narrowing: 9 (decimals cut, not rounded)
+
+int big = 130;
+byte small = (byte) big;   // -126 (overflow!)
+```
+**Type promotion**: in expressions, `byte`, `short` and `char` are promoted to `int` before calculation, so `byte c = a + b;` gives an error - write `byte c = (byte)(a + b);`.
+
+**Object casting** works for classes: upcasting (child to parent) is automatic; downcasting (parent to child) needs a cast and can throw `ClassCastException`, so check with `instanceof` first.
+
+To convert text and numbers use: `Integer.parseInt("42")`, `String.valueOf(42)`.
+===
+
+Q: How do if else and switch statements work in Java?
+ALT: explain conditional statements
+ALT: what is the switch statement
+ALT: explain if else if ladder
+ALT: what is switch expression
+ALT: decision making statements in java
+A:
+Conditional statements let the program choose a path.
+
+**if / else if / else**
+```java
+int marks = 78;
+if (marks >= 90) {
+    System.out.println("A");
+} else if (marks >= 75) {
+    System.out.println("B");
+} else {
+    System.out.println("C or below");
+}
+```
+**switch (classic)**: compares one value with many cases. Works with int, char, String, enum. Without `break`, execution "falls through" to the next case.
+```java
+switch (day) {
+    case 1: System.out.println("Mon"); break;
+    case 2: System.out.println("Tue"); break;
+    default: System.out.println("Other");
+}
+```
+**Switch expression (Java 14+)**: shorter, no fall-through, returns a value.
+```java
+String type = switch (day) {
+    case 6, 7 -> "Weekend";
+    default -> "Weekday";
+};
+```
+Use `if` for ranges and complex conditions, `switch` for many fixed values.
+===
+
+Q: What are loops in Java?
+ALT: explain for while and do while loop
+ALT: what is the difference between while and do while
+ALT: what is a for each loop
+ALT: what are break and continue
+ALT: what is an infinite loop
+ALT: iteration statements in java
+A:
+Loops repeat code.
+
+- **for**: when you know how many times.
+```java
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+```
+- **while**: checks the condition first; may run zero times.
+```java
+int n = 3;
+while (n > 0) { System.out.println(n--); }
+```
+- **do-while**: runs the body at least once, then checks.
+```java
+do { System.out.println("runs once"); } while (false);
+```
+- **for-each**: easiest way to read every item of an array or collection.
+```java
+int[] nums = {1, 2, 3};
+for (int x : nums) System.out.println(x);
+```
+**Controlling loops**: `break` exits the loop completely; `continue` skips to the next iteration. Labels (`outer:`) let you break out of nested loops.
+
+**Infinite loop**: `while (true) { ... }` runs until a `break` or return. Common bug: forgetting to change the loop variable.
+===
+
+Q: What are arrays in Java?
+ALT: explain one dimensional and two dimensional array
+ALT: how to declare and initialize an array
+ALT: how to sort an array in java
+ALT: what is arrays class
+ALT: what is a 2d array
+A:
+An **array** stores a fixed number of values of the same type in consecutive memory. Index starts at 0.
+
+```java
+int[] marks = new int[5];            // five zeros
+int[] scores = {90, 80, 70};         // with values
+System.out.println(scores.length);   // 3 (length is a field, not a method)
+scores[1] = 85;                      // change a value
+```
+**Important facts**
+- Size is fixed once created. Need to grow? Use `ArrayList`.
+- Elements get default values (0, false, null).
+- Going outside the range throws `ArrayIndexOutOfBoundsException`.
+- Arrays are objects stored on the heap.
+
+**2D array (array of arrays)**
+```java
+int[][] grid = {{1, 2, 3}, {4, 5, 6}};
+System.out.println(grid[1][2]);      // 6
+for (int[] row : grid) {
+    for (int v : row) System.out.print(v + " ");
+}
+```
+**Handy helpers: `java.util.Arrays`**
+```java
+Arrays.sort(scores);                       // sort
+System.out.println(Arrays.toString(scores)); // [70, 85, 90]
+int[] copy = Arrays.copyOf(scores, 5);
+int pos = Arrays.binarySearch(scores, 85); // array must be sorted
+Arrays.fill(copy, 7);
+```
+===
+
+Q: How do Strings work in Java?
+ALT: why are strings immutable in java
+ALT: what is the string pool
+ALT: what is the difference between == and equals for strings
+ALT: common string methods in java
+ALT: how to compare two strings in java
+A:
+A **String** is an object that stores text. It is **immutable**: once created it can never change; methods like `toUpperCase()` return a NEW string.
+
+**String pool**: string literals are stored in a special pool inside the heap so identical literals share one object, which saves memory.
+```java
+String a = "java";
+String b = "java";
+String c = new String("java");
+System.out.println(a == b);        // true  (same pooled object)
+System.out.println(a == c);        // false (different objects)
+System.out.println(a.equals(c));   // true  (same content)
+```
+**Golden rule**: use `equals()` (or `equalsIgnoreCase()`) to compare text. `==` compares memory addresses.
+
+**Common methods**
+```java
+String s = "  Hello Java  ";
+s.length();              // 14
+s.trim();                // "Hello Java"
+s.toUpperCase();         // "  HELLO JAVA  "
+s.charAt(2);             // 'H'
+s.substring(2, 7);       // "Hello"
+s.indexOf("Java");       // 8
+s.contains("Java");      // true
+s.replace("Java", "World");
+"a,b,c".split(",");      // ["a","b","c"]
+String.join("-", "x", "y");   // "x-y"
+String.format("%s is %d", "Ali", 21);
+"apple".compareTo("banana");  // negative number
+```
+Why immutable? Security, thread safety, caching of hash codes, and safe use as HashMap keys.
+===
+
+Q: What is the difference between String, StringBuilder and StringBuffer?
+ALT: string vs stringbuilder
+ALT: when to use stringbuilder
+ALT: what is stringbuffer
+ALT: why is string concatenation slow in loops
+ALT: mutable and immutable strings
+A:
+| | String | StringBuilder | StringBuffer |
+| Mutable? | No (immutable) | Yes | Yes |
+| Thread-safe? | Yes (immutable) | No | Yes (synchronized) |
+| Speed | Slowest for many changes | Fastest | Slower than StringBuilder |
+
+**Why does it matter?** Each `+=` on a String creates a brand-new object, so building text in a loop wastes memory and time.
+
+```java
+// Slow: creates 10,000 temporary strings
+String s = "";
+for (int i = 0; i < 10000; i++) s += i;
+
+// Fast: modifies one object
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 10000; i++) sb.append(i);
+String result = sb.toString();
+```
+Useful StringBuilder methods: `append`, `insert`, `delete`, `reverse`, `setCharAt`, `length`, `toString`.
+
+**What to use**: String for fixed text; StringBuilder for building text in one thread (most cases); StringBuffer only when several threads share the same builder (rare today).
+===
+
+Q: What are methods in Java?
+ALT: how to create and call a method
+ALT: what is method overloading and varargs
+ALT: what is recursion in java
+ALT: what are parameters and return types
+ALT: what is a function in java
+A:
+A **method** is a named block of code that does one job and can be reused. 
+
+**Syntax**: `accessModifier returnType name(parameters) { body }`
+```java
+public static int add(int a, int b) {   // returns an int
+    return a + b;
+}
+public static void greet(String name) { // returns nothing
+    System.out.println("Hello " + name);
+}
+// calling
+int sum = add(5, 3);
+greet("Ali");
+```
+**Overloading**: same name, different parameters (number, type or order).
+```java
+static int area(int s) { return s * s; }
+static int area(int l, int w) { return l * w; }
+```
+**Varargs**: accept any number of arguments.
+```java
+static int total(int... nums) {
+    int sum = 0;
+    for (int n : nums) sum += n;
+    return sum;
+}
+total(1, 2, 3, 4);
+```
+**Recursion**: a method that calls itself; it needs a base case to stop.
+```java
+static int factorial(int n) {
+    if (n <= 1) return 1;          // base case
+    return n * factorial(n - 1);   // recursive call
+}
+```
+**Static vs instance**: a static method belongs to the class (call `Math.max(1, 2)`); an instance method needs an object (`student.getName()`). Methods that return nothing use `void`.
+===
+
+Q: Is Java pass by value or pass by reference?
+ALT: explain call by value in java
+ALT: does java support call by reference
+ALT: how are arguments passed to methods in java
+A:
+**Java is always pass-by-value.** A method receives a COPY of what you pass.
+
+- For **primitives**, the copy is the actual value, so changes inside the method do not affect the original.
+- For **objects**, the copy is the **reference (address)**. Both the original and the copy point to the same object, so you CAN change the object's contents, but you CANNOT make the caller's variable point to a different object.
+
+```java
+static void changeNumber(int x) { x = 99; }                 // no effect outside
+static void changeArray(int[] a) { a[0] = 99; }             // modifies the shared array
+static void replaceArray(int[] a) { a = new int[]{1, 2}; }  // no effect outside
+
+int n = 5;
+int[] arr = {1, 2, 3};
+changeNumber(n);     // n is still 5
+changeArray(arr);    // arr[0] is now 99
+replaceArray(arr);   // arr is unchanged
+```
+Interview tip: people say "objects are passed by reference", but technically the reference itself is passed by value.
+===
+
+Q: What are wrapper classes and autoboxing in Java?
+ALT: explain autoboxing and unboxing
+ALT: what is the integer wrapper class
+ALT: why do we need wrapper classes
+ALT: how to convert string to int in java
+ALT: integer cache in java
+A:
+**Wrapper classes** turn primitives into objects: `byte-Byte, short-Short, int-Integer, long-Long, float-Float, double-Double, char-Character, boolean-Boolean`.
+
+**Why needed?**
+- Collections (`ArrayList<Integer>`) and generics only work with objects.
+- They can be `null`.
+- They provide handy utility methods.
+
+**Autoboxing / unboxing**: Java converts automatically.
+```java
+Integer boxed = 10;          // autoboxing: int -> Integer
+int plain = boxed;           // unboxing: Integer -> int
+List<Integer> list = new ArrayList<>();
+list.add(5);                 // 5 is autoboxed
+```
+**Useful methods**
+```java
+int n = Integer.parseInt("42");        // String -> int
+String s = String.valueOf(42);         // int -> String
+Integer.MAX_VALUE;                     // 2147483647
+Integer.compare(3, 5);                 // -1
+Double.parseDouble("3.14");
+Character.isDigit('7');
+```
+**Gotchas**
+- Unboxing a null throws `NullPointerException`.
+- Integer cache: values -128 to 127 are cached, so `Integer a = 100, b = 100; a == b` is true but `Integer a = 1000, b = 1000; a == b` is false. Always compare wrappers with `equals()`.
+- `parseInt("abc")` throws `NumberFormatException`.
+===
+
+Q: How do I take input from the user in Java?
+ALT: how to use scanner class
+ALT: how to read input in java
+ALT: what is the nextline problem in scanner
+ALT: how to read a number from keyboard
+ALT: bufferedreader vs scanner
+A:
+The easiest way is the **Scanner** class (from `java.util`).
+
+```java
+import java.util.Scanner;
+
+public class InputDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();       // whole line
+
+        System.out.print("Enter your age: ");
+        int age = sc.nextInt();            // one integer
+
+        System.out.println(name + " is " + age);
+        sc.close();
+    }
+}
+```
+**Common methods**: `nextInt()`, `nextDouble()`, `nextBoolean()`, `next()` (one word), `nextLine()` (full line), `hasNext()`, `hasNextInt()`.
+
+**The famous nextLine() bug**: after `nextInt()` the Enter key stays in the buffer, so the next `nextLine()` returns an empty string. Fix: call an extra `sc.nextLine()` to consume it, or read everything with `nextLine()` and convert using `Integer.parseInt()` (the approach used in your CodeAlpha projects).
+
+**BufferedReader** is faster for large input but needs exception handling: `new BufferedReader(new InputStreamReader(System.in)).readLine()`.
+===
+
+Q: What are Java naming conventions and comments?
+ALT: how to write comments in java
+ALT: what is javadoc
+ALT: java coding standards
+ALT: camel case in java
+A:
+**Naming conventions** (not enforced by the compiler, but everyone follows them):
+- Classes and interfaces: `PascalCase` - `StudentGrade`, `Runnable`
+- Methods and variables: `camelCase` - `calculateTotal`, `studentName`
+- Constants: `UPPER_SNAKE_CASE` - `MAX_SIZE`
+- Packages: all lowercase - `com.example.app`
+
+**Comments**
+```java
+// single-line comment
+
+/* multi-line
+   comment */
+
+/**
+ * Javadoc comment: used to generate HTML documentation.
+ * @param name the student's name
+ * @return the greeting text
+ */
+String greet(String name) { return "Hi " + name; }
+```
+Good habits: meaningful names, short methods, one class per file, and comments that explain WHY, not what.
+===
+
+Q: What is the difference between Java and Python (or C++)?
+ALT: what is python
+ALT: java vs python
+ALT: python vs java
+ALT: which is better java or python
+ALT: java vs c++
+ALT: java vs c
+ALT: what is c++
+ALT: which programming language should i learn
+A:
+Every language has strengths; Java is a very common choice for large, reliable systems.
+
+| | Java | Python | C++ |
+| Typing | Static (types checked at compile time) | Dynamic | Static |
+| Execution | Compiled to bytecode, runs on the JVM | Interpreted | Compiled to machine code |
+| Speed | Fast (JIT compiler) | Slower | Fastest |
+| Memory | Automatic garbage collection | Automatic | Manual (you manage it) |
+| Pointers | No raw pointers | No | Yes |
+| Syntax | Verbose, strict | Short, simple | Complex |
+| Typical use | Enterprise backends, Android, banking, big data | AI/ML, data science, scripting, automation | Games, operating systems, high-performance software |
+
+```java
+// Java
+for (int i = 0; i < 3; i++) System.out.println(i);
+```
+```python
+# Python
+for i in range(3):
+    print(i)
+```
+**Java vs C++**: Java is platform independent (JVM), safer (no pointers, garbage collection) and simpler for large teams; C++ gives lower-level control and top speed.
+**Java vs Python**: Java catches many mistakes early and scales well; Python is quicker to write and dominates AI and data science.
+
+**Which should you learn?** Learn the concepts (OOP, data structures, algorithms) first; they transfer between languages. Java is excellent for jobs in enterprise software, and learning Python later for AI is a powerful combination.
+===
+

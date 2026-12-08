@@ -1,0 +1,480 @@
+# Java collections framework, generics, lambdas and streams
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is the Java Collections Framework?
+ALT: explain collections in java
+ALT: collection hierarchy in java
+ALT: what is the difference between collection and collections
+ALT: what is the difference between array and arraylist
+ALT: why use collections instead of arrays
+A:
+The **Collections Framework** (package `java.util`) is a ready-made set of interfaces and classes for storing and processing groups of objects.
+
+**Hierarchy**
+```
+Iterable
+  |-- Collection
+        |-- List  : ArrayList, LinkedList, Vector, Stack   (ordered, duplicates allowed)
+        |-- Set   : HashSet, LinkedHashSet, TreeSet        (no duplicates)
+        |-- Queue : PriorityQueue, ArrayDeque (Deque)      (processing order)
+Map (separate): HashMap, LinkedHashMap, TreeMap, Hashtable (key -> value pairs)
+```
+**Collection vs Collections**: `Collection` is the root interface; `Collections` is a utility class with methods like `sort()` and `reverse()`.
+
+**Array vs ArrayList**
+- Array: fixed size, can hold primitives, faster, uses `[]` and `length`.
+- ArrayList: grows automatically, holds objects only, rich methods (`add`, `remove`, `contains`), uses `size()`.
+
+```java
+List<String> names = new ArrayList<>();
+names.add("Ali");
+names.add("Sara");
+System.out.println(names.size());      // 2
+```
+**Why collections?** Dynamic size, tested algorithms, less code, and type safety with generics. Program to the interface: `List<String> x = new ArrayList<>();`.
+===
+
+Q: What is the difference between ArrayList and LinkedList?
+ALT: arraylist vs linkedlist
+ALT: how does arraylist work internally
+ALT: what is vector in java
+ALT: arraylist vs vector
+ALT: which list should i use
+A:
+Both implement `List` (ordered, allow duplicates and null), but they store data differently.
+
+| | ArrayList | LinkedList |
+| Structure | Resizable array | Doubly linked nodes |
+| get(index) | Fast, O(1) | Slow, O(n) |
+| Add/remove at end | Fast (amortised O(1)) | Fast O(1) |
+| Add/remove in middle | Slow, shifts elements O(n) | Fast once you hold the position, but finding it is O(n) |
+| Memory | Less | More (each node stores 2 links) |
+| Also implements | RandomAccess | Deque / Queue |
+
+**ArrayList internally**: starts with capacity 10 and grows by about 50% when full by copying to a bigger array.
+
+```java
+List<Integer> a = new ArrayList<>(List.of(5, 3, 8));
+a.add(1);                  // [5, 3, 8, 1]
+a.add(1, 9);               // insert at index 1
+a.remove(Integer.valueOf(8));
+a.get(0);
+a.contains(3);
+a.indexOf(9);
+a.set(0, 7);
+Collections.sort(a);
+```
+**Vector** is an old synchronised (thread-safe but slow) version of ArrayList; avoid it in new code.
+
+**Rule**: use ArrayList by default (fast reads, great cache behaviour). Use LinkedList/ArrayDeque mainly for queue-like usage.
+===
+
+Q: What are Set, HashSet, LinkedHashSet and TreeSet in Java?
+ALT: difference between hashset and treeset
+ALT: how does hashset avoid duplicates
+ALT: what is a set in java
+ALT: how to remove duplicates from a list
+A:
+A **Set** stores **unique** elements (no duplicates).
+
+| | HashSet | LinkedHashSet | TreeSet |
+| Order | None | Insertion order | Sorted (natural or Comparator) |
+| Speed | O(1) | O(1) | O(log n) |
+| Null | One null allowed | One null | Not allowed |
+| Built on | HashMap | HashMap + linked list | Red-black tree |
+
+**How duplicates are detected**: HashSet uses `hashCode()` to find the bucket and `equals()` to compare. So your own classes must override both.
+
+```java
+Set<String> hs = new HashSet<>();
+hs.add("b"); hs.add("a"); hs.add("b");
+System.out.println(hs);          // [a, b] in no guaranteed order, no duplicates
+
+Set<Integer> ts = new TreeSet<>(List.of(5, 1, 3));
+System.out.println(ts);          // [1, 3, 5]
+
+// remove duplicates from a list, keeping order
+List<Integer> nums = List.of(1, 2, 2, 3, 1);
+List<Integer> unique = new ArrayList<>(new LinkedHashSet<>(nums));   // [1, 2, 3]
+```
+Set operations: `addAll` (union), `retainAll` (intersection), `removeAll` (difference), `contains`.
+===
+
+Q: What are Map, HashMap, LinkedHashMap and TreeMap in Java?
+ALT: difference between hashmap and hashtable
+ALT: explain hashmap with example
+ALT: how to iterate over a map
+ALT: hashmap vs treemap
+ALT: what is concurrenthashmap
+ALT: can hashmap have null key
+A:
+A **Map** stores **key-value pairs**. Keys are unique; values can repeat. It is not part of the Collection interface.
+
+| | HashMap | LinkedHashMap | TreeMap | Hashtable |
+| Order | None | Insertion order | Sorted by key | None |
+| Null key | 1 allowed | 1 allowed | Not allowed | Not allowed |
+| Thread-safe | No | No | No | Yes (slow) |
+| Speed | O(1) | O(1) | O(log n) | O(1) |
+
+```java
+Map<String, Integer> marks = new HashMap<>();
+marks.put("Ali", 85);
+marks.put("Sara", 92);
+marks.put("Ali", 90);                     // replaces the old value
+System.out.println(marks.get("Ali"));     // 90
+System.out.println(marks.getOrDefault("Zain", 0));
+marks.putIfAbsent("Zain", 50);
+marks.containsKey("Sara");
+marks.remove("Zain");
+
+for (Map.Entry<String, Integer> e : marks.entrySet()) {     // iterate
+    System.out.println(e.getKey() + " = " + e.getValue());
+}
+marks.forEach((k, v) -> System.out.println(k + " -> " + v));
+
+// counting words
+Map<String, Integer> freq = new HashMap<>();
+for (String w : "a b a c a".split(" ")) freq.merge(w, 1, Integer::sum);
+```
+**ConcurrentHashMap** is the modern thread-safe map: far faster than Hashtable because it locks only parts of the map. Use it when several threads update one map.
+===
+
+Q: How does HashMap work internally in Java?
+ALT: explain internal working of hashmap
+ALT: what is hashing
+ALT: what is a hash collision
+ALT: what is load factor in hashmap
+ALT: what is treeification
+A:
+HashMap stores entries in an **array of buckets**.
+
+**put(key, value)**
+1. Compute `key.hashCode()` and spread its bits.
+2. Index = hash & (arrayLength - 1) picks the bucket.
+3. If the bucket is empty, store the entry there.
+4. If not (a **collision**), walk the chain: if a key `equals()` the new key, replace its value; otherwise add a new node at the end.
+
+**get(key)**: same hash and index, then compare keys with `equals()` inside the bucket.
+
+**Important numbers**
+- Default capacity: 16 buckets. Default **load factor**: 0.75.
+- When size > capacity x load factor, the table **doubles** and all entries are redistributed (rehashing).
+- Java 8+: if one bucket's chain grows beyond 8 entries (and the table has 64+ buckets), the chain turns into a balanced tree, so worst case lookups are O(log n) instead of O(n).
+
+**Why equals() and hashCode() matter**: if two equal objects have different hash codes, they land in different buckets and the map cannot find them. Use immutable keys (String, Integer) for safety.
+
+**Complexity**: average O(1) for put/get/remove, worst case O(log n).
+```java
+Map<String, String> m = new HashMap<>(32, 0.75f);  // initial capacity, load factor
+```
+===
+
+Q: What are Queue, Deque and PriorityQueue in Java?
+ALT: what is a stack in java
+ALT: difference between stack and queue
+ALT: what is arraydeque
+ALT: what is priorityqueue
+ALT: how to implement a stack using deque
+A:
+**Queue** = FIFO (first in, first out), like a line at a ticket counter.
+**Stack** = LIFO (last in, first out), like a pile of plates.
+
+```java
+Queue<String> q = new LinkedList<>();
+q.offer("A"); q.offer("B");
+q.peek();      // A (look at the head)
+q.poll();      // A (remove the head; returns null if empty)
+
+Deque<Integer> stack = new ArrayDeque<>();   // best stack in modern Java
+stack.push(1); stack.push(2);
+stack.pop();   // 2
+
+Deque<Integer> dq = new ArrayDeque<>();      // double-ended
+dq.addFirst(1); dq.addLast(2);
+dq.pollFirst(); dq.pollLast();
+```
+**PriorityQueue**: always gives the element with the **highest priority** (smallest by natural order) first, not insertion order. Built on a heap: offer/poll O(log n), peek O(1).
+```java
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.add(5); pq.add(1); pq.add(3);
+System.out.println(pq.poll());   // 1
+
+PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+```
+Method pairs: `add/offer`, `remove/poll`, `element/peek` - the first throws an exception on failure, the second returns false or null.
+The old `Stack` class extends Vector (synchronised, slow); prefer `ArrayDeque`.
+===
+
+Q: What is an Iterator in Java?
+ALT: how to remove elements while iterating
+ALT: what is the difference between iterator and listiterator
+ALT: what is fail fast and fail safe
+ALT: what is the foreach loop internally
+A:
+An **Iterator** walks through a collection one element at a time with `hasNext()`, `next()` and `remove()`. The for-each loop uses an iterator behind the scenes.
+
+```java
+List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4, 5));
+Iterator<Integer> it = nums.iterator();
+while (it.hasNext()) {
+    int n = it.next();
+    if (n % 2 == 0) it.remove();       // safe removal
+}
+System.out.println(nums);              // [1, 3, 5]
+```
+**Why not remove inside for-each?** Changing a collection while looping over it throws `ConcurrentModificationException`, because the iterator is **fail-fast**: it detects structural changes and fails immediately. Use `it.remove()` or `list.removeIf(...)`.
+
+**Fail-safe** iterators (CopyOnWriteArrayList, ConcurrentHashMap) work on a copy or are designed for concurrency and do not throw this exception.
+
+**ListIterator** works on lists only and can go **both directions** (`hasPrevious()`, `previous()`), add and set elements.
+**Iterable**: any class implementing `Iterable<T>` can be used in a for-each loop.
+===
+
+Q: What is the difference between Comparable and Comparator in Java?
+ALT: how to sort objects in java
+ALT: how to sort a list of objects
+ALT: what is natural ordering
+ALT: comparable vs comparator
+ALT: how to sort using lambda
+A:
+Both define how objects are ordered, but in different places.
+
+| | Comparable | Comparator |
+| Package | java.lang | java.util |
+| Method | `compareTo(T o)` | `compare(T a, T b)` |
+| Where | Inside the class itself | A separate class or lambda |
+| Orders possible | One (natural) | Many |
+
+```java
+class Student implements Comparable<Student> {
+    String name; int marks;
+    Student(String name, int marks) { this.name = name; this.marks = marks; }
+
+    @Override public int compareTo(Student o) {      // natural order: by marks
+        return Integer.compare(this.marks, o.marks);
+    }
+    public String toString() { return name + ":" + marks; }
+}
+
+List<Student> list = new ArrayList<>(List.of(new Student("Ali", 85), new Student("Sara", 92)));
+Collections.sort(list);                                           // uses compareTo
+
+list.sort(Comparator.comparing(s -> s.name));                     // by name
+list.sort(Comparator.comparingInt((Student s) -> s.marks).reversed());   // highest marks first
+list.sort(Comparator.comparing((Student s) -> s.name).thenComparingInt(s -> s.marks));
+```
+The compare methods return a negative number (first is smaller), zero (equal) or positive (first is larger). Use `Integer.compare` instead of subtraction to avoid overflow.
+===
+
+Q: What are the Collections and Arrays utility classes?
+ALT: how to sort reverse shuffle a list
+ALT: what are useful methods of collections class
+ALT: how to create an immutable list
+ALT: how to convert array to list
+A:
+**`Collections`** (for collections) and **`Arrays`** (for arrays) are helper classes full of static methods.
+
+```java
+List<Integer> list = new ArrayList<>(List.of(4, 1, 3));
+Collections.sort(list);                      // [1, 3, 4]
+Collections.reverse(list);                   // [4, 3, 1]
+Collections.shuffle(list);
+Collections.max(list);  Collections.min(list);
+Collections.frequency(list, 3);
+Collections.swap(list, 0, 1);
+List<Integer> ro = Collections.unmodifiableList(list);   // read-only view
+Collections.synchronizedList(list);                      // thread-safe wrapper
+
+// Immutable collections (Java 9+)
+List<String> l = List.of("a", "b");
+Set<Integer> s = Set.of(1, 2);
+Map<String, Integer> m = Map.of("x", 1, "y", 2);
+// l.add("c");  -> UnsupportedOperationException
+
+// Arrays
+int[] arr = {3, 1, 2};
+Arrays.sort(arr);
+List<String> fromArray = Arrays.asList("a", "b", "c");   // fixed-size list backed by the array
+Integer[] boxed = {1, 2, 3};
+List<Integer> asList = new ArrayList<>(Arrays.asList(boxed));
+int[] back = list.stream().mapToInt(Integer::intValue).toArray();
+```
+**Gotcha**: `Arrays.asList` returns a fixed-size list - `add()` throws an exception. Wrap it in `new ArrayList<>(...)` if you need to change it.
+===
+
+Q: What are generics in Java?
+ALT: explain generics with example
+ALT: what are wildcards in generics
+ALT: what is type erasure
+ALT: what is a generic method
+ALT: what is bounded type parameter
+A:
+**Generics** let classes, interfaces and methods work with **any type** while keeping **compile-time type safety**. The type is a parameter written in angle brackets.
+
+Without generics you needed casts and risked `ClassCastException`:
+```java
+List raw = new ArrayList();
+raw.add("text");
+Integer n = (Integer) raw.get(0);   // runtime crash
+```
+With generics the compiler protects you:
+```java
+List<String> names = new ArrayList<>();
+names.add("Ali");
+// names.add(5);    // compile error
+String first = names.get(0);        // no cast needed
+```
+**Your own generic class**
+```java
+class Box<T> {
+    private T value;
+    Box(T value) { this.value = value; }
+    T get() { return value; }
+}
+Box<Integer> b = new Box<>(10);
+```
+**Generic method and bounded type**
+```java
+static <T extends Comparable<T>> T max(T a, T b) {
+    return a.compareTo(b) >= 0 ? a : b;
+}
+max(3, 7);        // 7
+max("a", "b");    // b
+```
+**Wildcards**: `List<?>` (unknown type), `List<? extends Number>` (Number or any subtype - read only), `List<? super Integer>` (Integer or any parent - you can add Integer).
+**Type erasure**: generic information exists only at compile time; at runtime `List<String>` is just `List`. So you cannot do `new T()` or `instanceof List<String>`. Generics work with objects only (use `Integer`, not `int`).
+===
+
+Q: What are lambda expressions and functional interfaces in Java?
+ALT: explain lambda expression with example
+ALT: what is a method reference
+ALT: what are predicate function consumer supplier
+ALT: what is functionalinterface annotation
+ALT: java 8 features
+A:
+A **lambda expression** (Java 8) is a short, anonymous function: `(parameters) -> expression`. It replaces bulky anonymous classes and works wherever a **functional interface** (an interface with exactly one abstract method) is expected.
+
+```java
+// Anonymous class
+Runnable r1 = new Runnable() {
+    public void run() { System.out.println("Hi"); }
+};
+// Lambda
+Runnable r2 = () -> System.out.println("Hi");
+
+Comparator<String> byLength = (a, b) -> a.length() - b.length();
+List<String> names = new ArrayList<>(List.of("Sara", "Al", "Zain"));
+names.sort(byLength);
+names.forEach(n -> System.out.println(n));
+```
+**Built-in functional interfaces (java.util.function)**
+- `Predicate<T>`: T -> boolean (`test`) - filtering.
+- `Function<T,R>`: T -> R (`apply`) - transforming.
+- `Consumer<T>`: T -> nothing (`accept`) - doing something.
+- `Supplier<T>`: nothing -> T (`get`) - producing.
+- `BiFunction`, `UnaryOperator`, `BinaryOperator`.
+
+```java
+Predicate<Integer> isEven = n -> n % 2 == 0;
+Function<String, Integer> len = String::length;
+Supplier<Double> rnd = Math::random;
+System.out.println(isEven.test(4));    // true
+```
+**Method references** are shorter lambdas: `String::length`, `System.out::println`, `Student::new`.
+Lambdas can use outside local variables only if they are effectively final.
+===
+
+Q: What is the Stream API in Java?
+ALT: explain streams in java 8
+ALT: what is the difference between map and flatmap
+ALT: what is filter map reduce
+ALT: what are intermediate and terminal operations
+ALT: how to use collectors
+ALT: what is a parallel stream
+A:
+A **Stream** (Java 8) processes a sequence of data in a **declarative, pipeline** style. It does not store data and does not change the source.
+
+**Pipeline** = source -> intermediate operations (lazy) -> terminal operation (starts the work).
+- Intermediate: `filter`, `map`, `flatMap`, `sorted`, `distinct`, `limit`, `skip`, `peek`.
+- Terminal: `collect`, `forEach`, `count`, `reduce`, `sum`, `min`, `max`, `findFirst`, `anyMatch`, `allMatch`.
+
+```java
+List<Student> students = ...;
+
+List<String> topNames = students.stream()
+        .filter(s -> s.getMarks() >= 75)                 // keep good marks
+        .sorted(Comparator.comparingInt(Student::getMarks).reversed())
+        .map(Student::getName)                           // transform
+        .limit(3)
+        .collect(Collectors.toList());
+
+double avg = students.stream().mapToInt(Student::getMarks).average().orElse(0);
+int total = students.stream().mapToInt(Student::getMarks).sum();
+boolean anyFail = students.stream().anyMatch(s -> s.getMarks() < 40);
+
+Map<String, List<Student>> byGrade = students.stream()
+        .collect(Collectors.groupingBy(Student::getGrade));
+
+IntStream.rangeClosed(1, 5).forEach(System.out::println);
+```
+**map vs flatMap**: `map` turns one element into one element; `flatMap` turns one element into many and flattens them into one stream (List<List<X>> to Stream<X>).
+**Parallel streams**: `list.parallelStream()` uses several threads; helpful only for big, CPU-heavy, independent work.
+A stream can be used only once.
+===
+
+Q: What is Optional in Java?
+ALT: how to avoid nullpointerexception using optional
+ALT: explain optional with example
+ALT: optional ifpresent orelse map
+A:
+`Optional<T>` (Java 8) is a container that may or may not hold a value. It makes "no result" explicit and helps avoid `NullPointerException`.
+
+```java
+Optional<String> name = Optional.of("Ali");          // value must not be null
+Optional<String> maybe = Optional.ofNullable(null);  // may be null
+Optional<String> none = Optional.empty();
+
+name.isPresent();                       // true
+name.ifPresent(n -> System.out.println(n));
+String a = maybe.orElse("Unknown");     // default value
+String b = maybe.orElseGet(() -> "Computed");
+String c = name.orElseThrow(() -> new IllegalStateException("missing"));
+Optional<Integer> len = name.map(String::length);
+name.filter(n -> n.startsWith("A"));
+```
+**Typical use**: a method that might not find something returns Optional.
+```java
+Optional<Student> findById(int id) {
+    return students.stream().filter(s -> s.getId() == id).findFirst();
+}
+findById(5).ifPresentOrElse(s -> System.out.println(s), () -> System.out.println("not found"));
+```
+**Good practice**: use it as a RETURN type; do not use it for fields, method parameters or collections, and do not call `get()` without checking.
+===
+
+Q: What is the time complexity of Java collections?
+ALT: big o of arraylist hashmap treemap
+ALT: which collection is fastest
+ALT: what is big o notation
+A:
+**Big-O** describes how the running time grows when the data grows (n = number of elements).
+
+| Operation | ArrayList | LinkedList | HashSet / HashMap | TreeSet / TreeMap | PriorityQueue | ArrayDeque |
+| Access by index | O(1) | O(n) | - | - | - | - |
+| Search / contains | O(n) | O(n) | O(1) | O(log n) | O(n) | O(n) |
+| Add at end | O(1)* | O(1) | O(1) | O(log n) | O(log n) | O(1) |
+| Insert in middle | O(n) | O(n) to find | - | - | - | - |
+| Remove | O(n) | O(n) to find | O(1) | O(log n) | O(log n) | O(1) ends |
+
+(* amortised)
+
+**Quick guide**
+- Need fast lookup by key: HashMap/HashSet.
+- Need sorted order: TreeMap/TreeSet.
+- Need insertion order: LinkedHashMap/LinkedHashSet or ArrayList.
+- Need fast index access: ArrayList.
+- Need queue/stack: ArrayDeque.
+- Need "smallest first": PriorityQueue.
+
+O(1) = constant, O(log n) = grows slowly, O(n) = grows in line with data, O(n^2) = nested loops.
+===

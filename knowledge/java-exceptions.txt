@@ -1,0 +1,206 @@
+# Java exception handling in detail
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is exception handling in Java?
+ALT: explain try catch finally
+ALT: what is the exception hierarchy in java
+ALT: how to handle exceptions in java
+ALT: what is throw and throws
+ALT: what is multi catch
+ALT: what is an exception
+A:
+An **exception** is an unexpected event during execution (dividing by zero, a missing file, bad input) that would normally crash the program. **Exception handling** lets you catch the problem and continue gracefully.
+
+**Hierarchy**
+```
+Throwable
+ |-- Error                 (serious JVM problems: OutOfMemoryError, StackOverflowError - do not catch)
+ |-- Exception
+      |-- IOException, SQLException ...   (checked)
+      |-- RuntimeException                (unchecked)
+           |-- NullPointerException, ArithmeticException, IllegalArgumentException ...
+```
+**Keywords**
+- `try`: code that might fail.
+- `catch`: handles a specific exception type.
+- `finally`: always runs (cleanup), even after return.
+- `throw`: you create and throw an exception object.
+- `throws`: a method warns that it may throw a checked exception.
+
+```java
+public static int divide(int a, int b) {
+    try {
+        return a / b;
+    } catch (ArithmeticException e) {
+        System.out.println("Cannot divide by zero: " + e.getMessage());
+        return 0;
+    } finally {
+        System.out.println("Done");      // always executes
+    }
+}
+
+static void check(int age) {
+    if (age < 18) throw new IllegalArgumentException("Too young");
+}
+
+static String readFirstLine(String path) throws IOException {
+    return Files.readAllLines(Paths.get(path)).get(0);
+}
+```
+**Multi-catch** (Java 7): `catch (NumberFormatException | NullPointerException e) { ... }`
+**Order matters**: put specific exceptions before general ones; catching `Exception` first would hide the others.
+Never leave a catch block empty; at least log the error.
+===
+
+Q: What is the difference between checked and unchecked exceptions?
+ALT: checked vs unchecked exception
+ALT: what is runtimeexception
+ALT: what is the difference between throw and throws
+ALT: what is the difference between error and exception
+A:
+| | Checked | Unchecked |
+| Parent | Exception (not RuntimeException) | RuntimeException (and Error) |
+| Checked by | Compiler | Not checked at compile time |
+| Must handle? | Yes: try/catch or throws | No |
+| Typical cause | External problems | Programming bugs |
+| Examples | IOException, SQLException, FileNotFoundException | NullPointerException, ArrayIndexOutOfBoundsException, IllegalArgumentException |
+
+```java
+// Checked: the compiler forces you to handle it
+try {
+    new FileReader("data.txt");
+} catch (FileNotFoundException e) {
+    System.out.println("File missing");
+}
+
+// Unchecked: compiles fine, fails at runtime
+String s = null;
+s.length();   // NullPointerException
+```
+**throw vs throws**
+- `throw`: a statement that actually throws one exception object (`throw new IOException("x");`).
+- `throws`: part of a method signature that lists exceptions the method might pass to its caller.
+
+**Exception vs Error**: Exceptions are problems your program can handle; Errors (OutOfMemoryError, StackOverflowError) signal serious JVM failures that you normally cannot recover from.
+
+Rule of thumb: use unchecked exceptions for programmer mistakes, checked for recoverable external conditions.
+===
+
+Q: What is try-with-resources and how does finally work in Java?
+ALT: explain try with resources
+ALT: what is autocloseable
+ALT: does finally always execute
+ALT: what happens if return is in try and finally
+A:
+Resources like files, database connections and sockets must be closed. **try-with-resources** (Java 7) closes them automatically, even when an exception occurs.
+
+```java
+try (BufferedReader br = new BufferedReader(new FileReader("data.txt"));
+     PrintWriter out = new PrintWriter("copy.txt")) {
+    String line;
+    while ((line = br.readLine()) != null) {
+        out.println(line);
+    }
+} catch (IOException e) {
+    System.out.println("Problem: " + e.getMessage());
+}
+// br and out are closed automatically (in reverse order)
+```
+Any class that implements `AutoCloseable` (its `close()` method) can be used.
+
+**How finally behaves**
+- Runs after try/catch whether or not an exception happened.
+- Runs even if try or catch has a `return`.
+- Does NOT run only if the JVM exits (`System.exit()`) or crashes.
+- A `return` inside `finally` overrides earlier returns and hides exceptions: avoid it.
+
+```java
+static int test() {
+    try { return 1; }
+    finally { System.out.println("cleanup"); }   // prints, then returns 1
+}
+```
+Prefer try-with-resources over manual `finally { close(); }`.
+===
+
+Q: How do I create a custom exception in Java?
+ALT: what is a user defined exception
+ALT: how to create your own exception class
+ALT: custom checked exception example
+A:
+Create your own exception when the standard ones do not describe your business problem clearly.
+
+- Extend `Exception` for a **checked** custom exception.
+- Extend `RuntimeException` for an **unchecked** one.
+
+```java
+public class InsufficientFundsException extends Exception {
+    private final double shortfall;
+
+    public InsufficientFundsException(String message, double shortfall) {
+        super(message);
+        this.shortfall = shortfall;
+    }
+    public double getShortfall() { return shortfall; }
+}
+
+class Account {
+    private double balance = 500;
+
+    void withdraw(double amount) throws InsufficientFundsException {
+        if (amount > balance) {
+            throw new InsufficientFundsException("Not enough money", amount - balance);
+        }
+        balance -= amount;
+    }
+}
+
+try {
+    new Account().withdraw(800);
+} catch (InsufficientFundsException e) {
+    System.out.println(e.getMessage() + ", short by " + e.getShortfall());
+}
+```
+**Best practices**: end the name with `Exception`, give a helpful message, keep the original error by passing a cause `super(message, cause)`, and do not use exceptions for normal control flow.
+The Stock Trading project in your internship uses this idea with `TradeException`.
+===
+
+Q: What are the common exceptions in Java and how do I fix them?
+ALT: what is nullpointerexception
+ALT: what causes arrayindexoutofboundsexception
+ALT: what is classcastexception
+ALT: what is numberformatexception
+ALT: what is stackoverflowerror
+ALT: what is outofmemoryerror
+ALT: what is concurrentmodificationexception
+A:
+| Exception | Cause | Fix |
+| NullPointerException | Using a variable that is null | Check for null, initialise objects, use Optional |
+| ArrayIndexOutOfBoundsException | Index < 0 or >= length | Loop with `i < arr.length` |
+| StringIndexOutOfBoundsException | Bad substring/charAt index | Check `length()` first |
+| ArithmeticException | Integer divided by zero | Check the divisor |
+| NumberFormatException | `Integer.parseInt("abc")` | Validate input / catch it |
+| ClassCastException | Wrong downcast | Check with `instanceof` |
+| IllegalArgumentException | Bad value given to a method | Validate arguments |
+| IllegalStateException | Method called at the wrong time | Fix the call order |
+| ConcurrentModificationException | Changing a list while looping over it | Use Iterator.remove() or removeIf |
+| FileNotFoundException | File path wrong | Check the path |
+| StackOverflowError | Infinite or too deep recursion | Add a base case |
+| OutOfMemoryError | Heap is full | Fix memory leaks, increase heap `-Xmx` |
+
+```java
+String text = null;
+if (text != null && !text.isEmpty()) { ... }          // avoids NullPointerException
+
+String input = "12a";
+try {
+    int n = Integer.parseInt(input);
+} catch (NumberFormatException e) {
+    System.out.println("Please enter digits only");
+}
+
+List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4));
+nums.removeIf(n -> n % 2 == 0);     // safe removal
+```
+Read the stack trace from the top: the first line names the exception, the next lines show where it happened.
+===

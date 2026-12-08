@@ -1,0 +1,104 @@
+# Git and GitHub in detail
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What are Git and GitHub?
+ALT: what is version control
+ALT: difference between git and github
+ALT: what is a repository
+ALT: what is a commit
+ALT: why do we use git
+A:
+**Git** is a free **version control system** installed on your computer. It records snapshots (**commits**) of your project so you can see history, undo mistakes, work on separate versions (**branches**) and collaborate without overwriting each other.
+
+**GitHub** is a website that hosts Git repositories online. It adds backup, sharing, issues, pull requests, code review, GitHub Actions (automation) and a public portfolio of your work. (GitLab and Bitbucket are alternatives.)
+
+**Key words**
+- **Repository (repo)**: a project folder tracked by Git.
+- **Commit**: a saved snapshot with a message.
+- **Branch**: a separate line of work (`main` is the default).
+- **Remote**: the online copy (usually named `origin`).
+- **Clone**: download a repo; **Fork**: your own copy of someone's repo.
+- **Pull request (PR)**: a request to merge your changes into another branch.
+
+Git works offline; GitHub is only needed to share and back up.
+===
+
+Q: What are the basic Git commands?
+ALT: how do i push my code to github
+ALT: how do i upload my project to github
+ALT: git commands list
+ALT: how to create a branch in git
+ALT: how to undo a commit in git
+ALT: how to clone a repository
+ALT: what is git status and git log
+A:
+**First-time setup**
+```
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+**Upload a new project to GitHub**
+1. Create an empty repository on github.com (no README ticked).
+2. In your project folder:
+```
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main
+```
+**Daily workflow**
+```
+git status                  # what changed?
+git add file.java           # stage one file (or "git add ." for everything)
+git commit -m "message"     # save a snapshot
+git push                    # upload
+git pull                    # download and merge the latest changes
+git log --oneline           # history
+git diff                    # see exact changes
+```
+**Branches**
+```
+git branch feature-login
+git checkout feature-login      # or: git switch feature-login
+git merge feature-login         # run from main to merge it
+```
+**Undo things**
+```
+git restore file.java           # discard changes in a file
+git reset --soft HEAD~1         # undo the last commit but keep the changes
+git revert <commit-id>          # safe undo: creates a new commit
+```
+**Clone**: `git clone https://github.com/user/repo.git`
+**.gitignore**: list files Git should ignore, such as `*.class`, `.env` and passwords.
+Fixes: if you see "remote origin already exists", use `git remote set-url origin NEW_URL`; if a login is needed, use a Personal Access Token as the password.
+===
+
+Q: How do I write a good README and a professional GitHub repository?
+ALT: how to make my github profile look good
+ALT: what should a readme contain
+ALT: github best practices for students
+ALT: how to impress recruiters on github
+A:
+A clear repository helps recruiters and reviewers understand your work in 30 seconds.
+
+**A good README contains**
+1. Project title and a one-line description.
+2. A screenshot or short GIF of the app running.
+3. Features list.
+4. Technologies and concepts used.
+5. Project structure (folders and files).
+6. How to run it (exact commands and the Java version required).
+7. Sample input/output.
+8. Future improvements and your name/contact.
+
+**Repository habits**
+- Use a descriptive repo name (CodeAlpha requires `CodeAlpha_ProjectName`).
+- Add a repository description and topics (`java`, `swing`, `oop`).
+- Include a `.gitignore` so compiled files do not clutter the repo.
+- Commit often with meaningful messages ("Add file saving", not "update").
+- Keep code tidy: consistent names, comments where needed, no leftover test files.
+- Pin your best 3-6 repositories on your profile and add a profile README.
+- Never commit passwords, API keys or personal data.
+===

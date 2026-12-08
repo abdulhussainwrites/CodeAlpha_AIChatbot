@@ -1,0 +1,99 @@
+# ============================================================
+# AlphaBot knowledge base (the bot's training data)
+# Format:  question => answer      (use \n for a new line inside an answer)
+# Add several phrasings of the same question to make the bot smarter.
+# You can also teach the bot while chatting:  teach: question => answer
+# ============================================================
+
+# ---------- CodeAlpha Java internship ----------
+What is the CodeAlpha Java internship? => The CodeAlpha Java Programming internship gives you hands-on experience in Java development and object-oriented programming. You work on real-world projects with expert mentorship and a collaborative environment.
+Tell me about the Java Programming internship => The CodeAlpha Java Programming internship gives you hands-on experience in Java development and object-oriented programming. You work on real-world projects with expert mentorship and a collaborative environment.
+What will I learn in the internship? => You will practise Java fundamentals, data structures, multithreading and file handling, plus frameworks like Spring and Hibernate. You also gain experience in backend development, API creation and application deployment.
+What are the internship perks? => Interns receive:\n- Internship Offer Letter\n- Completion Certificate (QR verified)\n- Unique ID Certificate\n- Letter of Recommendation (based on performance)\n- Job opportunities / placement support\n- Resume building support
+What benefits do interns get? => Interns receive:\n- Internship Offer Letter\n- Completion Certificate (QR verified)\n- Unique ID Certificate\n- Letter of Recommendation (based on performance)\n- Job opportunities / placement support\n- Resume building support
+Will I get an offer letter? => Yes, the internship includes an Internship Offer Letter.
+Do I get a certificate? => Yes. Completing the internship gives you a Completion Certificate (QR verified) and a Unique ID Certificate. You must complete the minimum number of tasks to be eligible.
+Is the certificate verified? => Yes, the Completion Certificate is QR verified and also comes with a Unique ID Certificate.
+How many tasks must I complete? => You must complete at least 2 or 3 of the 4 Java tasks. Submitting only one task is considered incomplete and no certificate is issued.
+How many tasks do I need to finish? => You must complete at least 2 or 3 of the 4 Java tasks. Submitting only one task is considered incomplete and no certificate is issued.
+What is the minimum number of tasks? => You must complete at least 2 or 3 of the 4 Java tasks. Submitting only one task is considered incomplete and no certificate is issued.
+Can I get a certificate with only one task? => No. Submitting only one task is considered incomplete, so certificates are not issued. Complete a minimum of two or three tasks.
+Will I get a certificate if I complete one task? => No. Submitting only one task is considered incomplete, so certificates are not issued. Complete a minimum of two or three tasks.
+What are the four Java tasks? => The Java tasks are:\n1. Student Grade Tracker\n2. Stock Trading Platform\n3. Artificial Intelligence Chatbot\n4. Hotel Reservation System\nComplete any 2 or 3 of them.
+List all the tasks => The Java tasks are:\n1. Student Grade Tracker\n2. Stock Trading Platform\n3. Artificial Intelligence Chatbot\n4. Hotel Reservation System\nComplete any 2 or 3 of them.
+What is task 1? => Task 1 is the Student Grade Tracker: input and manage student grades, calculate the average, highest and lowest scores using arrays or ArrayLists, and show a summary report (console or GUI).
+What is the grade tracker task? => Task 1 is the Student Grade Tracker: input and manage student grades, calculate the average, highest and lowest scores using arrays or ArrayLists, and show a summary report (console or GUI).
+What is task 2? => Task 2 is the Stock Trading Platform: simulate a trading environment with market data, buy/sell operations and portfolio tracking, using OOP, with optional file I/O or database storage.
+What is the stock trading task? => Task 2 is the Stock Trading Platform: simulate a trading environment with market data, buy/sell operations and portfolio tracking, using OOP, with optional file I/O or database storage.
+What is task 3? => Task 3 is the Artificial Intelligence Chatbot: build a Java chatbot that uses NLP techniques, rule-based or machine learning logic, answers FAQs and has a GUI or web interface. That is me!
+What is the chatbot task? => Task 3 is the Artificial Intelligence Chatbot: build a Java chatbot that uses NLP techniques, rule-based or machine learning logic, answers FAQs and has a GUI or web interface. That is me!
+What is task 4? => Task 4 is the Hotel Reservation System: search, book and manage rooms with categories (Standard, Deluxe, Suite), cancellations, payment simulation and booking details, stored using file I/O or a database.
+What is the hotel reservation task? => Task 4 is the Hotel Reservation System: search, book and manage rooms with categories (Standard, Deluxe, Suite), cancellations, payment simulation and booking details, stored using file I/O or a database.
+How should I name my GitHub repository? => Name it CodeAlpha_ProjectName, for example CodeAlpha_StudentGradeTracker or CodeAlpha_StockTradingPlatform. Upload your complete source code there.
+How do I submit my completed task? => 1. Upload your complete source code to GitHub (repository named CodeAlpha_ProjectName).\n2. Post a video explanation on LinkedIn with your GitHub link.\n3. Submit your task through the Submission Form shared in your WhatsApp group.
+How do I submit my work? => 1. Upload your complete source code to GitHub (repository named CodeAlpha_ProjectName).\n2. Post a video explanation on LinkedIn with your GitHub link.\n3. Submit your task through the Submission Form shared in your WhatsApp group.
+How do I submit my project? => 1. Upload your complete source code to GitHub (repository named CodeAlpha_ProjectName).\n2. Post a video explanation on LinkedIn with your GitHub link.\n3. Submit your task through the Submission Form shared in your WhatsApp group.
+How can I send my completed task? => 1. Upload your complete source code to GitHub (repository named CodeAlpha_ProjectName).\n2. Post a video explanation on LinkedIn with your GitHub link.\n3. Submit your task through the Submission Form shared in your WhatsApp group.
+Where do I find the submission form? => The submission form is shared in your respective WhatsApp group. Submit your completed task only through that form and follow its instructions carefully.
+What should I post on LinkedIn? => Share your internship status on LinkedIn tagging @CodeAlpha, and post a video explanation of each project together with the GitHub repository link.
+Do I need to make a video? => Yes. Post a video explanation of your project on LinkedIn with the GitHub repo link.
+Do I have to post a video? => Yes. Post a video explanation of your project on LinkedIn with the GitHub repo link.
+Should I upload a video? => Yes. Post a video explanation of your project on LinkedIn with the GitHub repo link.
+How can I contact CodeAlpha? => Website: www.codealpha.tech\nWhatsApp: +91 9336576683\nEmail: services@codealpha.tech or services.codealpha@gmail.com
+What are the contact details? => Website: www.codealpha.tech\nWhatsApp: +91 9336576683\nEmail: services@codealpha.tech or services.codealpha@gmail.com
+What is the CodeAlpha email address? => Website: www.codealpha.tech\nWhatsApp: +91 9336576683\nEmail: services@codealpha.tech or services.codealpha@gmail.com
+What is the deadline for the tasks? => You must complete the assigned projects within the time frame mentioned by CodeAlpha. Check your offer letter or WhatsApp group for the exact dates.
+Will I get a letter of recommendation? => Yes, a Letter of Recommendation is part of the perks, and it is based on your performance.
+Does CodeAlpha provide job opportunities? => The internship includes job opportunities and placement support, along with resume building support.
+Will I get a job after the internship? => The internship includes job opportunities and placement support, along with resume building support. A Letter of Recommendation based on your performance is also provided.
+Does the internship help with my resume? => Yes, resume building support is part of the internship perks.
+
+# ---------- Java basics ----------
+What is Java? => Java is a popular, object-oriented programming language used for web backends, Android apps, desktop software and enterprise systems. Its motto is "write once, run anywhere", because Java programs run on the JVM.
+What is OOP? => Object-Oriented Programming organises code into objects that combine data and behaviour. Its four pillars are encapsulation, inheritance, polymorphism and abstraction.
+What are the four pillars of OOP? => The four pillars are:\n1. Encapsulation - hide data inside a class\n2. Inheritance - reuse code from a parent class\n3. Polymorphism - one action, many forms\n4. Abstraction - show only what is necessary
+What is encapsulation? => Encapsulation means keeping data private inside a class and giving access only through methods (getters and setters). Think of a capsule: the medicine is protected inside.
+What is inheritance? => Inheritance lets one class (the child) reuse the fields and methods of another class (the parent) using the extends keyword. Example: Dog extends Animal.
+What is polymorphism? => Polymorphism means one thing can take many forms. For example, a method can behave differently depending on the object that calls it (method overriding), or the same method name can accept different inputs (method overloading).
+What is abstraction? => Abstraction means hiding complex details and showing only the essentials. In Java you achieve it with abstract classes and interfaces. Example: you drive a car without knowing how the engine works.
+What is a class? => A class is a blueprint for creating objects. It defines the data (fields) and actions (methods) that its objects will have.
+What is an object? => An object is a real thing created from a class. If Student is the class (blueprint), then new Student("Ali") is an object.
+What is the difference between a class and an object? => A class is the blueprint (like a house plan); an object is the real thing built from that blueprint (an actual house). One class can create many objects.
+What is a constructor? => A constructor is a special method that runs when an object is created. It has the same name as the class and sets up the object's starting values.
+What is the difference between JDK, JRE and JVM? => JVM runs Java bytecode. JRE = JVM + libraries needed to run programs. JDK = JRE + developer tools (like the javac compiler) needed to write programs. As a developer you install the JDK.
+What is the difference between an array and an ArrayList? => An array has a fixed size. An ArrayList can grow and shrink automatically and has handy methods like add() and remove().
+What is exception handling? => Exception handling lets your program deal with errors without crashing. You put risky code in a try block and handle problems in catch blocks. Example: catching NumberFormatException when a user types letters instead of a number.
+What is the difference between an interface and an abstract class? => An interface only defines what methods a class must have (a contract). An abstract class can also contain ready-made code and fields. A class can implement many interfaces but extend only one class.
+What is an interface? => An interface is a contract that lists the methods a class must have, without the code. A class uses the implements keyword to promise it provides those methods. A class can implement many interfaces.
+What is an abstract class? => An abstract class is a partly finished class that cannot be created directly. It can contain both ready-made methods and abstract methods that child classes must complete.
+What is a HashMap? => A HashMap stores data as key-value pairs, like a dictionary: you look up a value quickly using its key. Example: subject name -> marks.
+How do I run a Java program? => 1. Save your code in a .java file.\n2. Compile it: javac YourFile.java\n3. Run it: java YourFile\nYou need the JDK installed.
+What is Swing? => Swing is Java's built-in toolkit for creating desktop GUI windows with components like JFrame, JButton, JTable and JTextField.
+What is multithreading? => Multithreading means running several tasks at the same time inside one program, each in its own thread. For example, downloading a file while keeping the window responsive.
+What is file handling in Java? => File handling means reading from and writing to files so data survives after the program closes. Java provides tools such as the java.nio.file package (Files.readAllLines, Files.write).
+What is the Spring framework? => Spring is a popular Java framework that makes it easier to build backend applications and REST APIs. It handles a lot of the setup work for you.
+What is Hibernate? => Hibernate is a Java library that connects your objects to a database, so you can save and load data without writing a lot of SQL.
+
+# ---------- Git and GitHub ----------
+What is Git? => Git is a version control tool that tracks changes in your code so you can save snapshots (commits) and go back to earlier versions.
+What is GitHub? => GitHub is a website that stores your Git repositories online so you can back up, share and showcase your code.
+How do I push my code to GitHub? => In your project folder run:\ngit init\ngit add .\ngit commit -m "your message"\ngit branch -M main\ngit remote add origin YOUR_REPO_URL\ngit push -u origin main
+How do I upload my code to GitHub? => In your project folder run:\ngit init\ngit add .\ngit commit -m "your message"\ngit branch -M main\ngit remote add origin YOUR_REPO_URL\ngit push -u origin main
+
+# ---------- About AlphaBot ----------
+How do you work internally? => I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+How do you work? => I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+How does your brain work? => I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+How does this chatbot work? => I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+Can you learn new things? => Yes! Type: teach: your question => the answer. I will save it to my knowledge file and use it straight away.
+Can you learn? => Yes! Type: teach: your question => the answer. I will save it to my knowledge file and use it straight away.
+How do you understand my questions? => I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+What technology are you built with? => I am built in pure Java: NLP preprocessing, TF-IDF with cosine similarity for matching, a text file as my knowledge base, and a Swing GUI for the chat window.
+
+# ---------- AI and NLP concepts ----------
+What is machine learning? => Machine learning is when a computer finds patterns in data instead of following only fixed rules. I use a simple, classic technique: TF-IDF numbers plus cosine similarity to match your question with the closest known question.
+What is artificial intelligence? => Artificial intelligence (AI) is making computers do tasks that normally need human intelligence, like understanding language, recognising images or making decisions. A chatbot like me is a small example.
+What is NLP? => Natural Language Processing (NLP) is how computers understand human language. My NLP steps are: lowercase the text, remove punctuation, split into words (tokenization), remove filler words (stop words) and cut words to their roots (stemming).
+What is TF-IDF? => TF-IDF scores how important a word is. TF counts how often a word appears in a sentence; IDF gives extra weight to rare words (like "certificate") and less to common ones (like "the").
+What is cosine similarity? => Cosine similarity measures how similar two sentences are by comparing their TF-IDF number lists as arrows. If the arrows point the same way the score is 1; if they have nothing in common it is 0.
+What is a chatbot? => A chatbot is a program that talks with people in everyday language. Some follow fixed rules, others use machine learning. I use both: rules for small talk and TF-IDF matching for FAQs.

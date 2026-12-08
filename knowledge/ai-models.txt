@@ -1,0 +1,257 @@
+# Latest AI models (snapshot: early December 2026)
+# These facts come from AI release trackers and comparison sites and change FAST.
+# Update this file (or use: teach: question => answer) when new models are released.
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What are the latest AI models?
+ALT: what is the newest ai model
+ALT: which ai models were released recently
+ALT: list of latest llms
+ALT: what are the top ai models right now
+ALT: latest large language models in 2026
+ALT: what is the most recent ai model release
+A:
+**Latest AI models (snapshot: early December 2026)**
+AI releases move monthly, so treat this as a starting point and confirm on each company's official site.
+
+- **OpenAI**: GPT-6.2 family - **GPT-6.2 Astra** and **GPT-6.2 Sol** (released 17 Nov 2026), plus GPT-6 / 6.1 variants.
+- **Anthropic**: **Claude Fable 5.2**, **Claude Opus 5.5**, **Claude Sonnet 5.5**, **Claude Haiku 5.5**.
+- **Google**: **Gemini 4** family - Neon, Carbon, Argon and Hydrogen; new real-time voice models **Gemini 4 Live** (2 Dec 2026).
+- **xAI**: **Grok 4.7** (21 Sep 2026).
+- **Meta**: **Muse Spark** (proprietary) and the open-weight **Llama 4** family.
+- **DeepSeek**: **V4.1-Flash** (open weights, MIT license) and V4 Pro.
+- **Alibaba**: **Qwen3.8** and the **Qwen4** line (Qwen4-35B-A3B arrived in early Dec 2026).
+- **Other open-weight leaders**: Mistral Large 4, Kimi K3, GLM-5.3, MiniMax M4 and Amazon's first open-weight model, Ergo.
+
+Ask me about any company (for example "latest OpenAI model" or "latest Gemini model"), "best AI model for coding", or "open source AI models".
+===
+
+Q: What is the latest OpenAI model?
+ALT: what is the newest gpt model
+ALT: tell me about gpt 6
+ALT: what is gpt 6.2
+ALT: latest chatgpt model
+ALT: what is gpt 5.5
+ALT: openai models list
+A:
+**OpenAI's latest models (snapshot: early December 2026)**
+
+- **GPT-6.2 Astra** and **GPT-6.2 Sol** - released 17 November 2026; available through the OpenAI API and being rolled out in ChatGPT and Codex. Astra is the higher-end flagship, Sol the more value-oriented sibling.
+- **GPT-6 / GPT-6.1 family** - the earlier generation, still available.
+- **GPT-6 Cyber** (and a later GPT-6.2 Cyber) - security-focused variants for defenders with controlled access.
+- **GPT-Image-2.6** - image generation; **GPT-Live-1.1** - real-time voice (Nov 2026).
+
+**Earlier in 2026**: GPT-5.4 (March), GPT-5.5 (23 April), GPT-5.6 (July).
+
+ChatGPT is OpenAI's chat product; GPT models are the engines behind it. Model names, availability and prices change often, so check openai.com for the current list.
+===
+
+Q: What is the latest Claude model from Anthropic?
+ALT: tell me about claude fable
+ALT: what is claude opus 5.5
+ALT: what is claude sonnet
+ALT: what is claude haiku
+ALT: anthropic latest ai model
+ALT: what are the claude models
+A:
+**Claude (by Anthropic) - current lineup (snapshot: December 2026)**
+
+- **Claude Fable 5.2** - the most capable generally available tier.
+- **Claude Opus 5.5** - the flagship for everyday coding and knowledge work.
+- **Claude Sonnet 5.5** - the balanced model: strong quality at lower cost and higher speed.
+- **Claude Haiku 5.5** - the small, fast and economical model.
+
+**Tier idea**: Haiku = fastest and cheapest, Sonnet = balanced, Opus = high capability, Fable/Mythos tier = the very top. Above Opus sits Anthropic's "Mythos" tier; its first model, Claude Mythos Preview, is limited to a small number of trusted organisations rather than the public.
+
+Claude is available in the Claude apps (web, mobile, desktop), through the API and in tools such as Claude Code. Context windows of around 1 million tokens are reported for the newest models. Check anthropic.com for current details.
+===
+
+Q: What is the latest Gemini model from Google?
+ALT: what is gemini 4
+ALT: gemini 4 neon carbon argon hydrogen
+ALT: google ai models list
+ALT: what is gemma
+ALT: tell me about google gemini
+A:
+**Google Gemini - latest lineup (snapshot: early December 2026)**
+
+- **Gemini 4 family**: **Carbon** (top tier, reported as a leader on several leaderboards), **Argon**, **Neon** (released 18 Nov 2026, in the Gemini app for AI Pro and Ultra users) and **Hydrogen** (lighter model).
+- **Gemini 4 Live** and **Gemini 4 Live Translate** (2 Dec 2026): real-time voice models with very low latency; the translation model supports live speech translation in 70+ languages.
+- Context windows of around 1 million tokens are reported for the Gemini 4 models, with strong multimodal skills (text, images, audio, video).
+
+**Open models from Google**: the **Gemma** family, including **MedGemma 2** (healthcare, released 3 Dec 2026), which you can download and run yourself.
+
+Gemini is also built into Google Search, Android, Workspace and the Gemini API / Google AI Studio.
+===
+
+Q: What is the latest Grok model from xAI?
+ALT: what is grok 4.7
+ALT: tell me about grok
+ALT: xai latest model
+ALT: elon musk ai model
+A:
+**Grok (by xAI) - snapshot: early December 2026**
+
+- **Grok 4.7** (released 21 Sep 2026) is the current flagship, pitched for coding, agents and knowledge work, with a 500,000-token context window.
+- Recent steps before it: Grok 4.20 (March), Grok 4.3 (April), Grok 4.5 (July) and Grok 4.6 (August).
+- A special feature is access to live posts on X (Twitter), so it is often used for real-time news questions.
+- It is available in the Grok app, on X, through the xAI API and on some cloud platforms.
+- xAI also has image and video generation models (the "Grok Imagine" line).
+
+Check x.ai for the most current model list and pricing.
+===
+
+Q: What is Meta's latest AI model? What is Llama?
+ALT: what is llama 4
+ALT: what is muse spark
+ALT: meta ai models
+ALT: what is llama scout maverick
+ALT: is llama open source
+A:
+**Meta AI - snapshot: December 2026**
+
+- **Llama 4** (Scout and Maverick) is Meta's open-weight family: you can download and run it under the Llama community license. **Scout** is known for a huge context window (up to 10 million tokens) and **Maverick** is the larger multimodal generalist. Both use a Mixture-of-Experts design.
+- **Muse Spark** is Meta's newer **proprietary** model line announced in 2026 (versions up to 1.3 are reported), used in Meta AI and offered through the Meta Model API.
+
+Note: "open-weight" means the trained model files are downloadable, but the license may still restrict some uses. Llama is not open source in the strict sense. Check llama.com and ai.meta.com for updates.
+===
+
+Q: What is DeepSeek and what is its latest model?
+ALT: tell me about deepseek v4
+ALT: what is deepseek r1
+ALT: deepseek v4.1 flash
+ALT: is deepseek open source
+ALT: what is the cheapest ai model
+A:
+**DeepSeek** is a Chinese AI lab known for strong open-weight models at very low prices.
+
+- **DeepSeek V4** (April 2026): about 1 million tokens of context, released under the **MIT license** with weights on Hugging Face; V4 Pro is the larger version.
+- **DeepSeek V4.1-Flash** (10 Sep 2026, refreshed 17 Oct 2026): a Mixture-of-Experts model (about 552B total parameters with only a small part active per token), native multimodality, 1M context, MIT license.
+- **DeepSeek R1** (early 2025): the reasoning model that made the lab famous for training strong models at relatively low cost.
+
+**Why it matters**: API prices are a small fraction of the big closed models, and you can self-host the weights. Reports also note off-peak discounts on its API. Check api-docs.deepseek.com for current prices and models.
+===
+
+Q: What are the best open-source and open-weight AI models?
+ALT: which ai models are open source
+ALT: what is the difference between open source and open weight
+ALT: best llm i can run locally
+ALT: open weight models list 2026
+ALT: what is qwen
+ALT: what is mistral large 4
+ALT: what is kimi k3
+A:
+**Open-weight models** let you download the trained weights, run them on your own hardware, and often fine-tune them. Leading ones in late 2026 (per comparison sites):
+
+- **DeepSeek V4 / V4.1-Flash** (MIT license).
+- **Qwen3.8 and Qwen4** (Alibaba): wide range of sizes, including small efficient ones like Qwen4-35B-A3B; some are Apache 2.0.
+- **Mistral Large 4** (France): about 1T parameters Mixture-of-Experts with ~52B active, 1M context.
+- **Kimi K3** (Moonshot AI) and **GLM-5.3** (Zhipu / Z.ai).
+- **MiniMax M4** and MiniMax's open video model.
+- **Llama 4** (Meta, community license).
+- **Gemma / MedGemma 2** (Google) and **Ergo** (Amazon's first open-weight model, about 1.1T parameters).
+
+**Open source vs open weight**: truly open source also shares training code and data; most "open" models share only the weights, and licenses differ (MIT and Apache 2.0 are very permissive, others add limits).
+**Run locally**: tools like Ollama, LM Studio or llama.cpp run smaller models on a laptop; big models need powerful GPUs. Hugging Face hosts most of them.
+===
+
+Q: Which AI model is the best?
+ALT: what is the best llm
+ALT: best llm in 2026
+ALT: is chatgpt better than claude
+ALT: gpt vs claude vs gemini
+ALT: best ai model for coding
+ALT: best ai for writing
+ALT: which llm is better chatgpt claude or gemini
+ALT: what is the smartest ai model
+ALT: best ai model 2026
+ALT: which ai tool should i pick
+A:
+There is **no single best model**; the leader depends on the task and changes every few weeks. Comparison sites in December 2026 commonly say:
+
+- **Coding and long writing**: Claude Opus 5.5 (and Claude Fable 5.2 at the top end).
+- **Hard reasoning and general flagship work**: GPT-6.2 Astra; GPT-6.2 Sol for good value.
+- **Multimodal work and long documents**: Gemini 4 Carbon (and Neon for everyday use).
+- **Real-time information from X**: Grok 4.7.
+- **Lowest cost or self-hosting**: DeepSeek V4.1-Flash, Qwen, Mistral and other open-weight models.
+
+**How to choose**
+1. Try 2 or 3 models on YOUR own tasks.
+2. Compare quality, speed, price per million tokens and context window.
+3. Check leaderboards (LMArena, Artificial Analysis) but remember benchmark scores do not always match real use.
+4. For private data, consider self-hosted open-weight models.
+
+Students: many of these have free tiers or student offers, so compare before paying.
+===
+
+Q: Are there Indian AI models?
+ALT: what is indiaai mission
+ALT: indian llm
+ALT: what is eka 1
+ALT: ai models made in india
+A:
+India is building its own AI ecosystem under the **IndiaAI Mission**, which supports compute, datasets and home-grown models for Indian languages.
+
+One example reported in December 2026 is **Eka-1** from **Soket AI**, an IndiaAI-backed model. Indian startups and research groups are focusing on models that understand Indian languages, speech and local context better than general global models.
+
+Global models such as GPT, Claude and Gemini also support Hindi, Gujarati and other Indian languages, and Gemini 4 Live Translate offers live translation in 70+ languages.
+
+Because this area moves fast, search for "IndiaAI foundation models" or check indiaai.gov.in for the newest list.
+===
+
+Q: What are the latest image, video and voice AI models?
+ALT: what is gpt image
+ALT: what is gemini 4 live
+ALT: best ai image generator 2026
+ALT: ai video generation models
+ALT: ai voice models
+ALT: what is grok imagine
+A:
+**Image**
+- OpenAI: **GPT-Image-2.6** (Nov 2026).
+- xAI: **Grok Imagine Image 2.0** (editing-focused, reported as a top-ranked image model in Aug 2026).
+- Google also offers image generation and editing in Gemini.
+
+**Video**
+- xAI: **Grok Imagine Video 1.5** (text-to-video, 1080p).
+- **MiniMax H3**: reported as the first major open-weight video model, with native audio.
+- Google's Veo line produces video with synchronised sound.
+
+**Voice / real time**
+- OpenAI: **GPT-Live-1.1** (Nov 2026) through the Live API.
+- Google: **Gemini 4 Live** and **Gemini 4 Live Translate** (2 Dec 2026) with sub-second response and live translation in 70+ languages.
+
+These "multimodal" systems work with text, images, audio and video together. Image and video models are usually diffusion-based or transformer-based generators.
+===
+
+Q: What is the context window of the latest AI models and how much do they cost?
+ALT: how much does ai api cost
+ALT: what is the price per million tokens
+ALT: how many tokens can claude gpt gemini handle
+ALT: what is the largest context window
+A:
+**Context window** (how much text a model can read at once): many flagship models in late 2026 offer about **1 million tokens** (roughly 700,000+ words): Claude Opus 5.5 and Fable 5.2, Gemini 4, GPT-6.2 Astra (about 1.05M) and DeepSeek V4. Grok 4.7 is reported at 500K, and Llama 4 Scout goes up to 10 million.
+
+**API prices** are quoted per million tokens (input / output). Reported flagship prices in December 2026 range roughly from:
+- about $2-$4 input / $10-$20 output for mid-tier models,
+- about $8 input / $40 output for the highest-end models,
+- well under $1 input for budget and open-weight models such as DeepSeek.
+
+**Saving money**: use a smaller model for simple tasks, use cached input discounts, keep prompts short and use batch APIs for non-urgent work.
+Prices change often (some rose or fell in late 2026), so always check the provider's pricing page.
+===
+
+Q: How up to date is your AI model information?
+ALT: when was your ai knowledge last updated
+ALT: how do i update the ai models in this chatbot
+ALT: do you know the newest ai models
+ALT: is your information current
+A:
+My AI model knowledge is a **snapshot from early December 2026**, collected from AI release trackers and comparison sites. I do not browse the internet, so anything released after that is unknown to me.
+
+**To keep me current**
+1. Open `knowledge/ai-models.txt` and edit or add entries (format: Q:, ALT:, A:, ===), then restart me.
+2. Or teach me while chatting: `teach: what is the latest gpt model => ...your text...`
+
+**To verify facts**, check official sources: openai.com, anthropic.com, deepmind.google, x.ai, ai.meta.com and api-docs.deepseek.com. Trackers like LMArena and Artificial Analysis compare models, but benchmark rankings are only a guide.
+===

@@ -1,0 +1,834 @@
+# Java OOP: classes, objects, inheritance, polymorphism, abstraction, interfaces and more
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is OOP in Java?
+ALT: explain object oriented programming
+ALT: what are the four pillars of oop
+ALT: what are the features of oop
+ALT: oops concepts in java
+ALT: why do we use oop
+A:
+**Object-Oriented Programming (OOP)** organises a program as a collection of **objects** that combine data (fields) and behaviour (methods), instead of a long list of instructions.
+
+**The 4 pillars**
+1. **Encapsulation**: bundle data and methods together and hide the data (private fields + public getters/setters).
+2. **Inheritance**: a child class reuses and extends a parent class (`extends`).
+3. **Polymorphism**: one name, many forms (method overloading and overriding).
+4. **Abstraction**: show only what is necessary and hide the complex details (abstract classes and interfaces).
+
+**Why OOP?** Code reuse, easier maintenance, modelling real-world things, safer data, and easier teamwork on big projects.
+
+```java
+class Car {
+    private String model;            // encapsulation
+    Car(String model) { this.model = model; }
+    void drive() { System.out.println(model + " is driving"); }
+}
+class ElectricCar extends Car {       // inheritance
+    ElectricCar(String model) { super(model); }
+    @Override void drive() { System.out.println("Silent electric driving"); } // polymorphism
+}
+```
+Java is not 100% object-oriented because of primitive types, but almost everything else is an object. Ask me about each pillar in detail.
+===
+
+Q: What are classes and objects in Java?
+ALT: what is a class
+ALT: what is an object
+ALT: difference between class and object
+ALT: how to create an object in java
+ALT: what is the new keyword
+ALT: what is a reference variable
+A:
+**Class** = blueprint (a template). **Object** = a real thing built from that blueprint.
+
+A class defines **fields** (state) and **methods** (behaviour). Every object gets its own copy of the fields.
+
+```java
+public class Student {
+    String name;          // fields
+    int marks;
+
+    void display() {      // method
+        System.out.println(name + " : " + marks);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student();   // create object
+        s1.name = "Ali";
+        s1.marks = 85;
+
+        Student s2 = new Student();
+        s2.name = "Sara";
+        s2.marks = 92;
+
+        s1.display();   // Ali : 85
+        s2.display();   // Sara : 92
+    }
+}
+```
+**What happens at `new Student()`?** Memory for the object is allocated on the **heap**, the constructor runs, and the reference (address) is stored in the variable `s1` (the variable itself lives on the stack).
+
+**Key points**
+- One class, many objects (like one house plan, many houses).
+- `Student s3 = s1;` copies the reference, not the object: both names point to the same object.
+- A variable that holds no object is `null`; using it throws `NullPointerException`.
+===
+
+Q: What is a constructor in Java?
+ALT: types of constructors
+ALT: what is constructor overloading
+ALT: what is constructor chaining
+ALT: what is a default constructor
+ALT: can a constructor be private or final
+ALT: what is a parameterized constructor
+A:
+A **constructor** is a special method that runs automatically when an object is created and sets up its starting values.
+
+**Rules**
+- Same name as the class.
+- No return type (not even void).
+- Called with `new`.
+- If you write NO constructor, Java gives a free **default constructor**. If you write any constructor, the free one disappears.
+
+```java
+public class Student {
+    String name;
+    int marks;
+
+    Student() {                          // no-argument constructor
+        this("Unknown", 0);              // constructor chaining
+    }
+    Student(String name, int marks) {    // parameterized constructor
+        this.name = name;
+        this.marks = marks;
+    }
+    Student(Student other) {             // copy constructor (you write it yourself)
+        this(other.name, other.marks);
+    }
+}
+Student a = new Student();
+Student b = new Student("Ali", 85);
+Student c = new Student(b);
+```
+**Constructor overloading**: many constructors with different parameters.
+**Constructor chaining**: `this(...)` calls another constructor of the same class; `super(...)` calls the parent's constructor. Either call must be the first line.
+
+**Differences from a method**: constructors cannot be static, final or abstract, are not inherited, and have no return type. A private constructor is allowed and is used in the Singleton pattern.
+===
+
+Q: What is the this keyword in Java?
+ALT: explain this keyword with example
+ALT: uses of this keyword
+ALT: what does this refer to
+A:
+`this` is a reference to the **current object** (the object whose method or constructor is running).
+
+**Main uses**
+1. **Separate fields from parameters** with the same name.
+2. **Call another constructor** of the same class: `this(...)`.
+3. **Pass the current object** to another method.
+4. **Return the current object** to allow method chaining.
+
+```java
+public class Box {
+    int width;
+
+    Box(int width) {
+        this.width = width;       // field = parameter
+    }
+    Box setWidth(int width) {
+        this.width = width;
+        return this;              // enables box.setWidth(5).print()
+    }
+    void print() { System.out.println(this.width); }
+}
+```
+Without `this.`, the line `width = width;` would assign the parameter to itself and the field would stay 0.
+
+`this` cannot be used inside a static method, because static methods belong to the class and have no current object.
+===
+
+Q: What is encapsulation in Java?
+ALT: explain data hiding
+ALT: what are getters and setters
+ALT: how to achieve encapsulation
+ALT: advantages of encapsulation
+ALT: what is a javabean
+A:
+**Encapsulation** means wrapping data (fields) and the methods that work on it into one class, and **hiding the data** from outside access. Think of a medicine capsule: the contents are protected inside.
+
+**How to achieve it**
+1. Make fields `private`.
+2. Give controlled access through public **getters** and **setters**.
+3. Put validation rules inside the setters.
+
+```java
+public class BankAccount {
+    private double balance;                 // hidden
+
+    public double getBalance() { return balance; }
+
+    public void deposit(double amount) {
+        if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");
+        balance += amount;
+    }
+    public void withdraw(double amount) {
+        if (amount > balance) throw new IllegalStateException("Insufficient funds");
+        balance -= amount;
+    }
+}
+```
+Outside code cannot do `account.balance = -1000;` - it must use the safe methods.
+
+**Benefits**: data protection, validation in one place, you can change the internals without breaking other code, read-only or write-only fields (just skip the setter or getter), easier testing and maintenance.
+
+A class with private fields, a no-argument constructor and getters/setters is called a **JavaBean**.
+===
+
+Q: What is inheritance in Java?
+ALT: types of inheritance in java
+ALT: explain extends keyword
+ALT: does java support multiple inheritance
+ALT: what is is a relationship
+ALT: what is multilevel inheritance
+ALT: what is superclass and subclass
+A:
+**Inheritance** lets a child class (subclass) acquire the fields and methods of a parent class (superclass) using `extends`. It models an **IS-A** relationship: a Dog IS-A Animal. It gives **code reuse** and enables polymorphism.
+
+```java
+class Animal {
+    String name;
+    void eat() { System.out.println(name + " is eating"); }
+}
+class Dog extends Animal {          // Dog inherits name and eat()
+    void bark() { System.out.println("Woof!"); }
+}
+Dog d = new Dog();
+d.name = "Bruno";
+d.eat();     // inherited
+d.bark();
+```
+**Types in Java**
+- **Single**: B extends A.
+- **Multilevel**: C extends B, B extends A.
+- **Hierarchical**: B and C both extend A.
+- **Multiple** (a class extending two classes) is **NOT allowed** for classes, to avoid the "diamond problem" (ambiguity). Java achieves it with **interfaces**: `class C implements X, Y`.
+- Hybrid is possible only through interfaces.
+
+**Rules**
+- Every class extends `Object` automatically (the root of all classes).
+- Constructors are not inherited, but the parent constructor always runs first.
+- `private` members are not directly accessible in the child.
+- A `final` class cannot be extended (e.g. String).
+- Use inheritance for real IS-A relationships; otherwise prefer composition (HAS-A).
+===
+
+Q: What is the super keyword in Java?
+ALT: explain super keyword with example
+ALT: uses of super keyword
+ALT: difference between this and super
+A:
+`super` refers to the **parent class** of the current object.
+
+**Three uses**
+1. **Call the parent constructor**: `super(args)` (must be the first line; if you omit it, Java inserts `super()` automatically).
+2. **Access a parent field** hidden by a child field: `super.name`.
+3. **Call a parent method** that the child has overridden: `super.speak()`.
+
+```java
+class Animal {
+    String type = "Animal";
+    Animal(String n) { System.out.println("Animal constructor " + n); }
+    void speak() { System.out.println("Some sound"); }
+}
+class Dog extends Animal {
+    String type = "Dog";
+    Dog() {
+        super("Dog");                 // 1. parent constructor
+    }
+    void show() {
+        System.out.println(type);         // Dog
+        System.out.println(super.type);   // Animal  (2)
+    }
+    @Override void speak() {
+        super.speak();                    // 3. parent method
+        System.out.println("Woof");
+    }
+}
+```
+**this vs super**: `this` = current object, `super` = the parent part of the current object. Both can call constructors but only one of them can be the first line of a constructor.
+===
+
+Q: What is polymorphism in Java?
+ALT: types of polymorphism
+ALT: what is runtime polymorphism
+ALT: what is compile time polymorphism
+ALT: what is dynamic method dispatch
+ALT: what is upcasting
+A:
+**Polymorphism** means "many forms": the same action behaves differently depending on the object or the arguments.
+
+**1. Compile-time (static) polymorphism = method overloading.** The compiler chooses the method by looking at the parameters.
+
+**2. Runtime (dynamic) polymorphism = method overriding.** The JVM chooses the method by looking at the ACTUAL object at runtime (**dynamic method dispatch**).
+
+```java
+class Shape {
+    double area() { return 0; }
+}
+class Circle extends Shape {
+    double r = 2;
+    @Override double area() { return Math.PI * r * r; }
+}
+class Square extends Shape {
+    double s = 3;
+    @Override double area() { return s * s; }
+}
+
+Shape s1 = new Circle();   // upcasting: parent reference, child object
+Shape s2 = new Square();
+System.out.println(s1.area());   // circle's version
+System.out.println(s2.area());   // square's version
+```
+**Why it is powerful**: you can write code against the parent type (`Shape[]`, `List<Shape>`) and it works for every present and future child. Adding a new shape needs no change in the existing code.
+
+Fields and static methods are NOT polymorphic; only instance methods are.
+===
+
+Q: What is the difference between method overloading and method overriding?
+ALT: overloading vs overriding
+ALT: rules of method overriding
+ALT: can we override a static method
+ALT: can we overload the main method
+ALT: what is the override annotation
+A:
+| | Overloading | Overriding |
+| Where | Same class (or subclass) | Parent and child class |
+| Signature | Different parameters | Same name, parameters and compatible return type |
+| Polymorphism | Compile-time | Runtime |
+| Inheritance needed | No | Yes |
+| Return type | Can differ | Same or a subtype (covariant) |
+| Access modifier | Anything | Cannot be more restrictive |
+| Exceptions | Anything | Cannot throw broader checked exceptions |
+
+```java
+class Calc {
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }   // overloading
+}
+class Parent { void show() { System.out.println("Parent"); } }
+class Child extends Parent {
+    @Override void show() { System.out.println("Child"); }  // overriding
+}
+```
+**Cannot be overridden**: `static` methods (they are "hidden", not overridden), `final` methods, `private` methods and constructors.
+
+`@Override` makes the compiler check that you really override something, catching typos like `shwo()`. The `main` method can be overloaded, but the JVM only starts with `main(String[] args)`.
+===
+
+Q: What is abstraction in Java?
+ALT: how to achieve abstraction in java
+ALT: explain data abstraction
+ALT: abstraction vs encapsulation
+A:
+**Abstraction** means showing only the essential features and hiding the complicated implementation. When you drive a car you use the steering wheel and pedals without knowing how the engine works.
+
+**Two ways in Java**
+1. **Abstract classes** (0 to 100% abstraction)
+2. **Interfaces** (a pure contract, 100% abstraction of behaviour)
+
+```java
+abstract class Payment {
+    abstract void pay(double amount);     // WHAT to do (no body)
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println("Paid " + amount + " via UPI"); }
+}
+Payment p = new UpiPayment();
+p.pay(499.0);        // the caller does not care HOW
+```
+**Abstraction vs Encapsulation**
+- Abstraction hides complexity at the DESIGN level (what an object does).
+- Encapsulation hides data at the IMPLEMENTATION level (private fields, controlled access).
+They work together.
+===
+
+Q: What is an abstract class in Java?
+ALT: explain abstract class with example
+ALT: rules of abstract class
+ALT: can we create an object of an abstract class
+ALT: what is an abstract method
+A:
+An **abstract class** is declared with `abstract` and can contain both normal methods and **abstract methods** (declared without a body). It is a partly finished class meant to be extended.
+
+```java
+abstract class Employee {
+    String name;
+    Employee(String name) { this.name = name; }   // constructors allowed
+
+    abstract double salary();                      // child must implement
+
+    void show() {                                  // normal method
+        System.out.println(name + " earns " + salary());
+    }
+}
+class Manager extends Employee {
+    Manager(String n) { super(n); }
+    double salary() { return 90000; }
+}
+Employee e = new Manager("Asha");
+e.show();
+// new Employee("X");   // ERROR: cannot instantiate an abstract class
+```
+**Rules**
+- You cannot create objects of an abstract class.
+- A class with at least one abstract method must be abstract.
+- A child must implement all abstract methods, or itself be abstract.
+- It can have fields, constructors, static and final methods.
+- It cannot be `final` (it must be extendable) and abstract methods cannot be `private` or `static`.
+
+Use it when related classes share code and state AND each must provide its own version of some behaviour.
+===
+
+Q: What is an interface in Java?
+ALT: explain interface with example
+ALT: what are default methods in interface
+ALT: what is a functional interface
+ALT: can an interface have a constructor
+ALT: what is multiple inheritance using interface
+ALT: what is a marker interface
+A:
+An **interface** is a contract: it lists the methods a class MUST provide, without saying how. A class signs the contract with `implements`.
+
+```java
+interface Drawable {
+    void draw();                              // public abstract by default
+    default void info() {                     // default method (Java 8)
+        System.out.println("I can be drawn");
+    }
+    static Drawable none() { return () -> {}; }   // static method (Java 8)
+    int MAX = 10;                              // public static final constant
+}
+class Circle implements Drawable {
+    public void draw() { System.out.println("Drawing circle"); }
+}
+```
+**Key facts**
+- Methods are `public abstract` by default; fields are `public static final`.
+- No constructors and no instance fields.
+- A class can implement MANY interfaces (the way Java does multiple inheritance); an interface can extend other interfaces.
+- **Default methods** (Java 8) add behaviour without breaking existing classes; **private methods** (Java 9) share code between defaults.
+- **Functional interface**: exactly one abstract method (Runnable, Comparator, Function). It can be written as a lambda and marked with `@FunctionalInterface`.
+- **Marker interface**: empty interface that tags a class (Serializable, Cloneable).
+
+Use interfaces to define capabilities (Comparable, Runnable) and to program to a type instead of to a concrete class.
+===
+
+Q: What is the difference between an abstract class and an interface?
+ALT: abstract class vs interface
+ALT: when to use abstract class and when to use interface
+ALT: interface vs abstract class in java 8
+A:
+| | Abstract class | Interface |
+| Methods | Abstract and normal | Abstract, default, static, private |
+| Fields | Any kind | Only public static final constants |
+| Constructors | Yes | No |
+| Inheritance | A class extends ONE | A class implements MANY |
+| Access modifiers | Any | Methods are public |
+| State | Can hold instance state | No instance state |
+| Keyword | extends | implements |
+
+**Choose an abstract class when**
+- related classes share code, fields or a constructor,
+- you need non-public members or want to keep common state.
+
+**Choose an interface when**
+- unrelated classes should share a capability (Comparable, Runnable),
+- you need multiple inheritance of type,
+- you want to define a contract and hide the implementation completely.
+
+```java
+interface Flyable { void fly(); }
+interface Swimmable { void swim(); }
+abstract class Animal { String name; abstract void sound(); }
+class Duck extends Animal implements Flyable, Swimmable {
+    void sound() { System.out.println("Quack"); }
+    public void fly() { System.out.println("Flying"); }
+    public void swim() { System.out.println("Swimming"); }
+}
+```
+Since Java 8 the gap is smaller, but the main difference remains: abstract classes carry STATE, interfaces define BEHAVIOUR contracts.
+===
+
+Q: What are access modifiers in Java?
+ALT: explain public private protected default
+ALT: what is the difference between protected and default
+ALT: what is default access in java
+ALT: what is visibility in java
+A:
+Access modifiers control **who can see** a class, field, method or constructor.
+
+| Modifier | Same class | Same package | Subclass (other package) | Everywhere |
+| private | yes | no | no | no |
+| default (no keyword) | yes | yes | no | no |
+| protected | yes | yes | yes | no |
+| public | yes | yes | yes | yes |
+
+```java
+public class Account {
+    private double balance;          // only this class
+    int branchCode;                  // package-private
+    protected String owner;          // package + subclasses
+    public String bank = "ABC";      // everyone
+}
+```
+**Guidelines**
+- Make fields `private` and expose methods (encapsulation).
+- Use the most restrictive level that works.
+- Top-level classes can only be `public` or default.
+- `private` and `protected` cannot be used on top-level classes.
+- Overriding methods cannot reduce visibility (a public method cannot become protected).
+===
+
+Q: What is the static keyword in Java?
+ALT: static variable and static method
+ALT: what is a static block
+ALT: why can't static methods access instance variables
+ALT: what is static import
+ALT: static vs non static
+A:
+`static` means the member belongs to the **class itself**, not to any single object. There is one shared copy.
+
+```java
+public class Student {
+    static int count = 0;            // static variable: shared by all
+    String name;                     // instance variable: one per object
+
+    static {                         // static block: runs once when the class loads
+        System.out.println("Class loaded");
+    }
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    static void showCount() {        // static method: call without an object
+        System.out.println("Students: " + count);
+    }
+}
+new Student("A"); new Student("B");
+Student.showCount();                 // Students: 2
+```
+**Rules**
+- Call static members with the class name: `Math.sqrt(9)`.
+- A static method CANNOT use `this`, `super` or instance members directly, because there may be no object yet.
+- Instance methods CAN use static members.
+- `main` is static so the JVM can start the program without creating an object.
+- Static methods cannot be overridden (only hidden).
+- `import static java.lang.Math.*;` lets you write `sqrt(9)` directly.
+- Static nested classes do not need an outer object.
+Misuse of mutable static variables causes hidden bugs and thread-safety problems.
+===
+
+Q: What is the final keyword in Java?
+ALT: final variable method and class
+ALT: what is the difference between final finally and finalize
+ALT: can we override a final method
+ALT: what is a constant in java
+A:
+`final` means "cannot be changed".
+
+- **final variable**: can be assigned only once (a constant).
+```java
+final double PI = 3.14159;
+// PI = 3;   // ERROR
+final List<String> names = new ArrayList<>();
+names.add("Ali");      // allowed: the object can change
+// names = new ArrayList<>();  // ERROR: the reference cannot change
+```
+- **final method**: cannot be overridden by a child class.
+- **final class**: cannot be extended (String, Integer and all wrappers are final).
+- **final parameter**: cannot be reassigned inside the method.
+
+A final variable can be assigned later (a "blank final") but only once, usually in the constructor. Constants are normally `public static final`.
+
+**final vs finally vs finalize**
+- `final`: keyword for constants, methods and classes.
+- `finally`: block after try/catch that always runs (cleanup).
+- `finalize()`: old Object method called before garbage collection; deprecated, do not use it.
+===
+
+Q: What are packages and imports in Java?
+ALT: what is a package in java
+ALT: how to create a package
+ALT: what is the import statement
+ALT: what is classpath
+A:
+A **package** groups related classes and interfaces, avoids name conflicts and controls access (package-private). It maps to folders.
+
+```java
+package com.codealpha.tracker;      // must be the first line
+
+public class Student { }
+```
+The file lives in `com/codealpha/tracker/Student.java`.
+
+**Importing**
+```java
+import java.util.List;          // one class
+import java.util.*;             // all classes in the package
+import static java.lang.Math.sqrt;
+```
+- `java.lang` (String, Math, System...) is imported automatically.
+- If two packages have the same class name (like `java.util.Date` and `java.sql.Date`) use the full name.
+
+**Compile with packages**
+```
+javac -d out src/com/codealpha/tracker/Student.java
+java -cp out com.codealpha.tracker.Student
+```
+**Classpath** is the list of folders and JAR files where the JVM looks for classes (`-cp` option).
+
+**Common packages**: java.lang, java.util, java.io, java.nio.file, java.time, java.sql, java.net, javax.swing.
+Convention: package names are lowercase and use your reversed domain (`com.company.project`).
+===
+
+Q: What are inner classes and nested classes in Java?
+ALT: types of inner classes
+ALT: what is an anonymous class
+ALT: what is a static nested class
+ALT: what is a local class
+A:
+A class declared inside another class is a **nested class**. Use it when a class is only useful to its outer class.
+
+**1. Static nested class**: belongs to the outer class, needs no outer object, cannot access outer instance members.
+**2. Inner (non-static) class**: tied to an outer object and can use all its members, even private ones.
+**3. Local class**: defined inside a method.
+**4. Anonymous class**: a nameless one-time class, usually for quick interface implementations.
+
+```java
+class Outer {
+    private int x = 10;
+
+    static class Nested {                // static nested
+        void hi() { System.out.println("nested"); }
+    }
+    class Inner {                        // inner
+        void show() { System.out.println("x = " + x); }
+    }
+    void run() {
+        Runnable r = new Runnable() {    // anonymous class
+            public void run() { System.out.println("anonymous"); }
+        };
+        r.run();
+    }
+}
+Outer.Nested n = new Outer.Nested();
+Outer.Inner i = new Outer().new Inner();
+```
+Since Java 8, a **lambda** is usually shorter than an anonymous class: `Runnable r = () -> System.out.println("lambda");`
+===
+
+Q: What are enums in Java?
+ALT: explain enum with example
+ALT: what is an enumeration
+ALT: can enum have methods and constructors
+ALT: how to use enum in switch
+A:
+An **enum** is a special class that defines a fixed set of named constants, like days of the week or order status. It is type-safe: you cannot pass a wrong value.
+
+```java
+enum Level {
+    LOW(1), MEDIUM(5), HIGH(10);       // constants (objects)
+
+    private final int weight;          // fields
+    Level(int weight) {                // constructor (always private)
+        this.weight = weight;
+    }
+    int getWeight() { return weight; } // methods
+}
+
+Level l = Level.HIGH;
+System.out.println(l);                 // HIGH
+System.out.println(l.getWeight());     // 10
+System.out.println(l.ordinal());       // 2 (position)
+for (Level x : Level.values()) System.out.println(x);   // all constants
+Level y = Level.valueOf("LOW");        // from text
+
+switch (l) {
+    case LOW -> System.out.println("easy");
+    case HIGH -> System.out.println("hard");
+    default -> System.out.println("other");
+}
+```
+**Facts**: enums implicitly extend `java.lang.Enum`, cannot extend other classes but can implement interfaces, are singletons per constant, and work great as keys with `EnumMap` and `EnumSet`.
+===
+
+Q: What are records in Java?
+ALT: explain java record
+ALT: what is a record class
+ALT: what is a data class in java
+A:
+A **record** (Java 16+) is a short way to create an **immutable data holder**. Java generates the constructor, getters, `equals()`, `hashCode()` and `toString()` for you.
+
+```java
+public record Student(String name, int marks) { }
+
+Student s = new Student("Ali", 85);
+System.out.println(s.name());       // Ali  (accessor, not getName)
+System.out.println(s);              // Student[name=Ali, marks=85]
+System.out.println(s.equals(new Student("Ali", 85)));   // true
+```
+**Customising**
+```java
+public record Student(String name, int marks) {
+    public Student {                         // compact constructor: validation
+        if (marks < 0) throw new IllegalArgumentException("marks");
+    }
+    boolean passed() { return marks >= 40; } // extra method
+}
+```
+**Rules**: fields are `private final`; a record cannot extend another class (but can implement interfaces); it cannot have extra instance fields; it is implicitly final.
+Use records for DTOs, API responses, map keys and any simple "bag of data". A traditional class is still better when you need mutable state.
+===
+
+Q: What are the methods of the Object class in Java?
+ALT: explain equals and hashcode
+ALT: what is the hashcode and equals contract
+ALT: what is the tostring method
+ALT: why override equals and hashcode
+ALT: what is the object class
+A:
+`java.lang.Object` is the **parent of every class**. Its important methods:
+
+- `toString()`: text form of the object (default prints ClassName@hash).
+- `equals(Object o)`: checks logical equality (default compares addresses, like `==`).
+- `hashCode()`: an int used by hash-based collections.
+- `getClass()`: runtime class info.
+- `clone()`, `wait()`, `notify()`, `notifyAll()`; `finalize()` is deprecated.
+
+**The contract**
+1. If `a.equals(b)` is true, then `a.hashCode() == b.hashCode()`.
+2. Equal hash codes do NOT guarantee equal objects.
+So **override both together**, otherwise HashMap and HashSet will misbehave.
+
+```java
+import java.util.Objects;
+
+public class Student {
+    private final int id;
+    private final String name;
+    Student(int id, String name) { this.id = id; this.name = name; }
+
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+        Student s = (Student) o;
+        return id == s.id && Objects.equals(name, s.name);
+    }
+    @Override public int hashCode() { return Objects.hash(id, name); }
+    @Override public String toString() { return "Student{id=" + id + ", name=" + name + "}"; }
+}
+```
+Without these overrides, two students with identical data would be treated as different keys in a HashSet.
+===
+
+Q: What is an immutable class in Java?
+ALT: how to create an immutable class
+ALT: what is an immutable object
+ALT: why is string immutable
+ALT: what is defensive copying
+A:
+An **immutable** object cannot change after it is created (String, Integer, LocalDate and records are immutable).
+
+**How to create one**
+1. Declare the class `final` (so nobody can subclass and break it).
+2. Make all fields `private final`.
+3. Set fields only in the constructor.
+4. Provide no setters.
+5. For mutable fields (arrays, lists, dates) make **defensive copies** when taking and returning them.
+
+```java
+public final class Course {
+    private final String title;
+    private final List<String> topics;
+
+    public Course(String title, List<String> topics) {
+        this.title = title;
+        this.topics = new ArrayList<>(topics);              // copy in
+    }
+    public String getTitle() { return title; }
+    public List<String> getTopics() {
+        return Collections.unmodifiableList(topics);       // read-only view out
+    }
+}
+```
+**Benefits**: automatically thread-safe, safe as map keys and set elements, easy to reason about and cache. **Cost**: every change creates a new object.
+===
+
+Q: What are instanceof and pattern matching in Java?
+ALT: how does the instanceof operator work
+ALT: what is downcasting and classcastexception
+ALT: what is pattern matching for instanceof
+A:
+`instanceof` checks whether an object is an instance of a class or interface (it returns false for `null`). Use it before **downcasting**.
+
+```java
+Animal a = new Dog();
+if (a instanceof Dog) {
+    Dog d = (Dog) a;        // safe cast
+    d.bark();
+}
+```
+Casting without checking can throw `ClassCastException`:
+```java
+Animal b = new Cat();
+Dog bad = (Dog) b;   // runtime error
+```
+**Pattern matching (Java 16+)** removes the manual cast:
+```java
+if (a instanceof Dog d) {
+    d.bark();               // d is already a Dog
+}
+```
+**In switch (Java 21)**
+```java
+String describe(Object o) {
+    return switch (o) {
+        case Integer i when i > 10 -> "big number " + i;
+        case Integer i -> "number " + i;
+        case String s -> "text " + s;
+        default -> "something else";
+    };
+}
+```
+Good design reduces the need for instanceof: prefer polymorphism (call an overridden method) over type checks.
+===
+
+Q: What is composition and aggregation in Java?
+ALT: composition vs inheritance
+ALT: what is has a relationship
+ALT: what is association in java
+ALT: favour composition over inheritance
+A:
+Besides inheritance (IS-A) objects can be linked by **HAS-A** relationships.
+
+- **Association**: general link between two classes (a Teacher teaches Students).
+- **Aggregation**: "has-a" where the part can live without the whole (a Department has Teachers; teachers exist even if the department closes).
+- **Composition**: a strong "has-a" where the part cannot live without the whole (a House has Rooms; no house, no rooms).
+
+```java
+class Engine { void start() { System.out.println("Engine on"); } }
+
+class Car {
+    private final Engine engine = new Engine();   // composition
+    void start() { engine.start(); }              // delegation
+}
+```
+**Why "favour composition over inheritance"?**
+- Inheritance creates tight coupling: changing the parent can break every child.
+- Composition lets you swap parts at runtime (give the Car a different Engine) and combine behaviours freely.
+- Use inheritance only when the IS-A relationship is real and stable.
+===

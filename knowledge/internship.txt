@@ -1,0 +1,154 @@
+# CodeAlpha Java internship: perks, tasks, certificate, submission
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is the CodeAlpha Java internship?
+ALT: Tell me about the Java Programming internship
+A:
+The CodeAlpha Java Programming internship gives you hands-on experience in Java development and object-oriented programming. You work on real-world projects with expert mentorship and a collaborative environment.
+===
+
+Q: What will I learn in the internship?
+A:
+You will practise Java fundamentals, data structures, multithreading and file handling, plus frameworks like Spring and Hibernate. You also gain experience in backend development, API creation and application deployment.
+===
+
+Q: What are the internship perks?
+ALT: What benefits do interns get?
+A:
+Interns receive:
+- Internship Offer Letter
+- Completion Certificate (QR verified)
+- Unique ID Certificate
+- Letter of Recommendation (based on performance)
+- Job opportunities / placement support
+- Resume building support
+===
+
+Q: Will I get an offer letter?
+A:
+Yes, the internship includes an Internship Offer Letter.
+===
+
+Q: Do I get a certificate?
+A:
+Yes. Completing the internship gives you a Completion Certificate (QR verified) and a Unique ID Certificate. You must complete the minimum number of tasks to be eligible.
+===
+
+Q: Is the certificate verified?
+A:
+Yes, the Completion Certificate is QR verified and also comes with a Unique ID Certificate.
+===
+
+Q: How many tasks must I complete?
+ALT: How many tasks do I need to finish?
+ALT: What is the minimum number of tasks?
+A:
+You must complete at least 2 or 3 of the 4 Java tasks. Submitting only one task is considered incomplete and no certificate is issued.
+===
+
+Q: Can I get a certificate with only one task?
+ALT: Will I get a certificate if I complete one task?
+A:
+No. Submitting only one task is considered incomplete, so certificates are not issued. Complete a minimum of two or three tasks.
+===
+
+Q: What are the four Java tasks?
+ALT: List all the tasks
+A:
+The Java tasks are:
+1. Student Grade Tracker
+2. Stock Trading Platform
+3. Artificial Intelligence Chatbot
+4. Hotel Reservation System
+Complete any 2 or 3 of them.
+===
+
+Q: What is task 1?
+ALT: What is the grade tracker task?
+A:
+Task 1 is the Student Grade Tracker: input and manage student grades, calculate the average, highest and lowest scores using arrays or ArrayLists, and show a summary report (console or GUI).
+===
+
+Q: What is task 2?
+ALT: What is the stock trading task?
+A:
+Task 2 is the Stock Trading Platform: simulate a trading environment with market data, buy/sell operations and portfolio tracking, using OOP, with optional file I/O or database storage.
+===
+
+Q: What is task 3?
+ALT: What is the chatbot task?
+A:
+Task 3 is the Artificial Intelligence Chatbot: build a Java chatbot that uses NLP techniques, rule-based or machine learning logic, answers FAQs and has a GUI or web interface. That is me!
+===
+
+Q: What is task 4?
+ALT: What is the hotel reservation task?
+A:
+Task 4 is the Hotel Reservation System: search, book and manage rooms with categories (Standard, Deluxe, Suite), cancellations, payment simulation and booking details, stored using file I/O or a database.
+===
+
+Q: How should I name my GitHub repository?
+A:
+Name it CodeAlpha_ProjectName, for example CodeAlpha_StudentGradeTracker or CodeAlpha_StockTradingPlatform. Upload your complete source code there.
+===
+
+Q: How do I submit my completed task?
+ALT: How do I submit my work?
+ALT: How do I submit my project?
+ALT: How can I send my completed task?
+A:
+1. Upload your complete source code to GitHub (repository named CodeAlpha_ProjectName).
+2. Post a video explanation on LinkedIn with your GitHub link.
+3. Submit your task through the Submission Form shared in your WhatsApp group.
+===
+
+Q: Where do I find the submission form?
+A:
+The submission form is shared in your respective WhatsApp group. Submit your completed task only through that form and follow its instructions carefully.
+===
+
+Q: What should I post on LinkedIn?
+A:
+Share your internship status on LinkedIn tagging @CodeAlpha, and post a video explanation of each project together with the GitHub repository link.
+===
+
+Q: Do I need to make a video?
+ALT: Do I have to post a video?
+ALT: Should I upload a video?
+A:
+Yes. Post a video explanation of your project on LinkedIn with the GitHub repo link.
+===
+
+Q: How can I contact CodeAlpha?
+ALT: What are the contact details?
+ALT: What is the CodeAlpha email address?
+A:
+Website: www.codealpha.tech
+WhatsApp: +91 9336576683
+Email: services@codealpha.tech or services.codealpha@gmail.com
+===
+
+Q: What is the deadline for the tasks?
+A:
+You must complete the assigned projects within the time frame mentioned by CodeAlpha. Check your offer letter or WhatsApp group for the exact dates.
+===
+
+Q: Will I get a letter of recommendation?
+A:
+Yes, a Letter of Recommendation is part of the perks, and it is based on your performance.
+===
+
+Q: Does CodeAlpha provide job opportunities?
+A:
+The internship includes job opportunities and placement support, along with resume building support.
+===
+
+Q: Will I get a job after the internship?
+A:
+The internship includes job opportunities and placement support, along with resume building support. A Letter of Recommendation based on your performance is also provided.
+===
+
+Q: Does the internship help with my resume?
+A:
+Yes, resume building support is part of the internship perks.
+===

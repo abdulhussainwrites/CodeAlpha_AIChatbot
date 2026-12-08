@@ -1,0 +1,181 @@
+# Data structures and algorithms in Java
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What are data structures and algorithms (DSA) and how do I learn them?
+ALT: how to learn dsa
+ALT: what is a data structure
+ALT: what is an algorithm
+ALT: dsa roadmap for interviews
+ALT: which data structures should i know
+A:
+A **data structure** is a way of organising data so it can be used efficiently (array, linked list, stack, queue, hash table, tree, graph, heap). An **algorithm** is a step-by-step method to solve a problem (sorting, searching, shortest path). Together they decide how fast and memory-friendly your program is, and they are the core of coding interviews.
+
+**Roadmap**
+1. Learn **Big-O** to measure efficiency.
+2. Arrays and strings, then recursion.
+3. Linked lists, stacks and queues.
+4. Hashing (HashMap, HashSet).
+5. Sorting and searching.
+6. Trees (binary tree, BST), heaps, tries.
+7. Graphs (BFS, DFS, shortest path).
+8. Techniques: two pointers, sliding window, binary search, greedy, backtracking, **dynamic programming**.
+
+**Java makes it easier** because the Collections Framework already provides ArrayList, HashMap, ArrayDeque, PriorityQueue and TreeMap. Learn to use them first, then implement your own to understand how they work.
+**Practice**: solve 1-2 problems daily on LeetCode, HackerRank, GeeksforGeeks or CodeChef; focus on understanding patterns, not memorising solutions; and explain your approach out loud.
+===
+
+Q: What is recursion in Java?
+ALT: what is recursion
+ALT: explain recursion with example
+ALT: what is a base case
+ALT: fibonacci using recursion
+ALT: recursion vs iteration
+A:
+**Recursion** means a method calls itself to solve a smaller version of the same problem. Every recursive method needs:
+1. **Base case**: the simplest situation that stops the recursion.
+2. **Recursive case**: a call that moves closer to the base case.
+
+```java
+static int factorial(int n) {
+    if (n <= 1) return 1;                 // base case
+    return n * factorial(n - 1);          // recursive case
+}
+
+static int fibonacci(int n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+static int sumDigits(int n) {
+    if (n == 0) return 0;
+    return n % 10 + sumDigits(n / 10);
+}
+```
+**Call stack**: each call is stored on the stack, so `factorial(3)` runs `3 * (2 * (1))` and then unwinds. Too many nested calls cause `StackOverflowError`, and a missing base case causes it immediately.
+
+**Recursion vs iteration**: loops use less memory; recursion is shorter and natural for trees, graphs, backtracking and divide-and-conquer.
+**Problem with plain Fibonacci**: it recomputes the same values (exponential time). Fix with **memoization** (cache results in a HashMap or array) or a loop.
+```java
+static long fib(int n, long[] memo) {
+    if (n <= 1) return n;
+    if (memo[n] != 0) return memo[n];
+    return memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+}
+```
+===
+
+Q: What are the common sorting and searching algorithms in Java?
+ALT: how does bubble sort work
+ALT: explain binary search
+ALT: what is merge sort
+ALT: what is quick sort
+ALT: which sorting algorithm is the fastest
+ALT: linear search vs binary search
+A:
+**Searching**
+- **Linear search**: check every element. O(n). Works on any list.
+- **Binary search**: repeatedly halve a SORTED array. O(log n).
+```java
+static int binarySearch(int[] a, int target) {
+    int low = 0, high = a.length - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;       // not found
+}
+```
+**Sorting**
+| Algorithm | Idea | Time (average) | Notes |
+| Bubble sort | Swap neighbours that are out of order | O(n^2) | Simple, slow, good for learning |
+| Selection sort | Pick the smallest and place it first | O(n^2) | Few swaps |
+| Insertion sort | Insert each item into the sorted part | O(n^2) | Good for small or nearly sorted data |
+| Merge sort | Split, sort halves, merge | O(n log n) | Stable, uses extra memory |
+| Quick sort | Pick a pivot, partition, repeat | O(n log n) | Very fast in practice, worst case O(n^2) |
+| Heap sort | Build a heap, extract the max | O(n log n) | In place |
+
+```java
+static void bubbleSort(int[] a) {
+    for (int i = 0; i < a.length - 1; i++) {
+        boolean swapped = false;
+        for (int j = 0; j < a.length - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;      // already sorted
+    }
+}
+```
+In real programs use `Arrays.sort()` (dual-pivot quicksort for primitives) or `Collections.sort()` (TimSort, stable).
+===
+
+Q: How do I implement a linked list, stack and queue in Java?
+ALT: what is a linked list
+ALT: how to create a linked list from scratch
+ALT: implement stack using array
+ALT: what is a binary tree
+ALT: what is a binary search tree
+A:
+**Singly linked list** - nodes that point to the next node.
+```java
+class Node {
+    int data;
+    Node next;
+    Node(int data) { this.data = data; }
+}
+
+class LinkedList {
+    Node head;
+
+    void addFirst(int value) {
+        Node n = new Node(value);
+        n.next = head;
+        head = n;
+    }
+    void addLast(int value) {
+        Node n = new Node(value);
+        if (head == null) { head = n; return; }
+        Node cur = head;
+        while (cur.next != null) cur = cur.next;
+        cur.next = n;
+    }
+    void print() {
+        for (Node cur = head; cur != null; cur = cur.next) System.out.print(cur.data + " -> ");
+        System.out.println("null");
+    }
+}
+```
+**Stack (array based, LIFO)**
+```java
+class IntStack {
+    private final int[] data = new int[100];
+    private int top = -1;
+    void push(int x) { if (top == data.length - 1) throw new IllegalStateException("full"); data[++top] = x; }
+    int pop()  { if (top < 0) throw new IllegalStateException("empty"); return data[top--]; }
+    int peek() { return data[top]; }
+    boolean isEmpty() { return top == -1; }
+}
+```
+**Queue (FIFO)**: add at the rear, remove from the front; implement with a linked list (keep `head` and `tail`) or a circular array.
+
+**Binary tree**: each node has up to two children. A **binary search tree (BST)** keeps smaller values on the left and bigger on the right, so search, insert and delete take O(log n) on average.
+```java
+class TreeNode { int val; TreeNode left, right; TreeNode(int v) { val = v; } }
+
+TreeNode insert(TreeNode root, int v) {
+    if (root == null) return new TreeNode(v);
+    if (v < root.val) root.left = insert(root.left, v);
+    else root.right = insert(root.right, v);
+    return root;
+}
+void inorder(TreeNode r) {                 // prints sorted order
+    if (r == null) return;
+    inorder(r.left); System.out.print(r.val + " "); inorder(r.right);
+}
+```
+In real projects use the built-in `LinkedList`, `ArrayDeque`, `TreeMap`, and `PriorityQueue`.
+===

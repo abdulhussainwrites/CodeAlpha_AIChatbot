@@ -1,0 +1,40 @@
+# About AlphaBot itself
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: How do you work internally?
+ALT: How do you work?
+ALT: How does your brain work?
+ALT: How does this chatbot work?
+ALT: How do you understand my questions?
+A:
+I clean your sentence (lowercase, remove filler words, stemming), fix small typos, turn it into TF-IDF numbers and compare it with every question I know using cosine similarity. The best match gives my answer.
+===
+
+Q: Can you learn new things?
+ALT: Can you learn?
+A:
+Yes! Type: teach: your question => the answer. I will save it to my knowledge file and use it straight away.
+===
+
+Q: What technology are you built with?
+A:
+I am built in pure Java: NLP preprocessing, TF-IDF with cosine similarity for matching, a text file as my knowledge base, and a Swing GUI for the chat window.
+===
+
+Q: Are you ChatGPT or an LLM?
+ALT: are you a large language model
+ALT: are you like chatgpt
+ALT: does alphabot use ai or machine learning
+ALT: are you real ai
+ALT: how smart are you
+ALT: what are your limitations
+A:
+No, I am not ChatGPT, Claude or any large language model. I am **AlphaBot**, a small **retrieval-based chatbot** written in pure Java for a learning project.
+
+**What I do**: clean your sentence with NLP (stop words, synonyms, stemming), fix typos, and compare it with all the questions in my knowledge files using **TF-IDF and cosine similarity**. The closest match gives you a pre-written answer. Rules handle small talk.
+
+**What I cannot do**: invent new answers, browse the internet, or reason about topics that are not in my knowledge files. If I do not know something I say so, and you can teach me with `teach: question => answer`.
+
+**The difference**: LLMs like GPT, Claude and Gemini are trained on huge datasets and GENERATE text. I RETRIEVE text that a human wrote. That makes me predictable, fast, fully offline and easy to understand, which is great for learning how chatbots work.
+===
+

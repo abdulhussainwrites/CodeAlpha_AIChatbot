@@ -1,0 +1,293 @@
+# Java multithreading, file handling, serialization, JDBC and networking
+# Format: Q: main question / ALT: other ways to ask / A: answer / === end of entry
+
+Q: What is multithreading in Java?
+ALT: how to create a thread in java
+ALT: what is the difference between thread and runnable
+ALT: what is the thread lifecycle
+ALT: what is the difference between start and run
+ALT: what is a process and a thread
+ALT: explain thread states
+A:
+A **thread** is a lightweight path of execution inside a program. **Multithreading** runs several threads at once so the program can do many things together (for example, download a file while the window stays responsive). A **process** is a whole running program with its own memory; threads inside it share the same memory.
+
+**Ways to create a thread**
+```java
+// 1. Implement Runnable (preferred)
+Runnable task = () -> System.out.println("Hello from " + Thread.currentThread().getName());
+Thread t1 = new Thread(task);
+t1.start();
+
+// 2. Extend Thread
+class MyThread extends Thread {
+    @Override public void run() { System.out.println("Running"); }
+}
+new MyThread().start();
+```
+**start() vs run()**: `start()` creates a NEW thread and calls `run()` there. Calling `run()` directly just runs it in the current thread like a normal method.
+
+**Useful methods**: `sleep(ms)`, `join()` (wait until a thread finishes), `setName()`, `setDaemon(true)`, `interrupt()`, `isAlive()`, `setPriority()`.
+```java
+t1.start();
+t1.join();            // main waits for t1
+Thread.sleep(500);    // pause (throws InterruptedException)
+```
+**Lifecycle states**: NEW -> RUNNABLE -> (BLOCKED / WAITING / TIMED_WAITING) -> TERMINATED.
+**Runnable vs Thread**: prefer Runnable because Java allows only one parent class, and it separates the task from the way it is run.
+===
+
+Q: What is synchronization in Java and what is a deadlock?
+ALT: what is a race condition
+ALT: explain the synchronized keyword
+ALT: what is the volatile keyword
+ALT: what is thread safety
+ALT: how to avoid deadlock
+ALT: what is wait and notify
+ALT: what is atomicinteger
+A:
+When threads share data, a **race condition** can happen: two threads change the same variable at the same time and results become wrong.
+
+```java
+class Counter {
+    private int count = 0;
+    void increment() { count++; }   // NOT atomic: read, add, write
+}
+```
+Two threads calling increment 1000 times each may finish with less than 2000.
+
+**Solutions**
+1. **synchronized**: only one thread at a time can enter the method or block.
+```java
+synchronized void increment() { count++; }
+// or a block with a lock object
+private final Object lock = new Object();
+void inc() { synchronized (lock) { count++; } }
+```
+2. **Atomic classes**: lock-free thread-safe operations.
+```java
+AtomicInteger counter = new AtomicInteger();
+counter.incrementAndGet();
+```
+3. **Locks**: `ReentrantLock` gives more control (`tryLock`, fairness).
+4. **volatile**: guarantees that changes to a variable are visible to all threads, but it does NOT make `count++` atomic.
+5. **Thread-safe collections**: `ConcurrentHashMap`, `CopyOnWriteArrayList`.
+
+**wait/notify**: threads inside a synchronized block can `wait()` for a condition and be woken by `notify()` / `notifyAll()` (producer-consumer pattern).
+
+**Deadlock**: Thread A holds lock 1 and waits for lock 2, while Thread B holds lock 2 and waits for lock 1, so both wait forever.
+**Avoid it by**: always taking locks in the same order, holding locks for a short time, using `tryLock` with a timeout, and preferring higher-level tools.
+===
+
+Q: What are ExecutorService and thread pools in Java?
+ALT: what is a thread pool
+ALT: what is callable and future
+ALT: what is completablefuture
+ALT: what are virtual threads
+ALT: what is the difference between callable and runnable
+ALT: executor framework in java
+A:
+Creating a new thread for every task is expensive. A **thread pool** keeps a fixed set of worker threads and reuses them. Java provides it through the **Executor framework**.
+
+```java
+ExecutorService pool = Executors.newFixedThreadPool(4);
+
+pool.submit(() -> System.out.println("task running"));          // Runnable
+
+Future<Integer> result = pool.submit(() -> 6 * 7);              // Callable returns a value
+System.out.println(result.get());                               // 42 (waits if needed)
+
+pool.shutdown();                                                // stop accepting tasks
+pool.awaitTermination(5, TimeUnit.SECONDS);
+```
+**Callable vs Runnable**: Callable returns a result and can throw checked exceptions; Runnable returns nothing.
+**Pool types**: `newFixedThreadPool(n)`, `newCachedThreadPool()`, `newSingleThreadExecutor()`, `newScheduledThreadPool(n)` (delayed or repeating jobs).
+
+**CompletableFuture** (Java 8) chains asynchronous steps without blocking:
+```java
+CompletableFuture.supplyAsync(() -> "data")
+        .thenApply(String::toUpperCase)
+        .thenAccept(System.out::println);
+
+CompletableFuture<String> a = CompletableFuture.supplyAsync(() -> "A");
+CompletableFuture<String> b = CompletableFuture.supplyAsync(() -> "B");
+a.thenCombine(b, (x, y) -> x + y).join();    // "AB"
+```
+**Virtual threads (Java 21)**: very cheap threads managed by the JVM, so you can run millions of blocking tasks simply.
+```java
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    executor.submit(() -> System.out.println("lightweight thread"));
+}
+```
+Always shut down an ExecutorService or the program may never exit.
+===
+
+Q: How does file handling work in Java?
+ALT: how to read and write a file in java
+ALT: what is the difference between fileinputstream and filereader
+ALT: what is java nio
+ALT: what are byte streams and character streams
+ALT: how to read a text file line by line
+ALT: how to check if a file exists
+A:
+File handling means reading from and writing to files so data survives after the program ends.
+
+**Two stream families (java.io)**
+- **Byte streams** (`InputStream`/`OutputStream`, `FileInputStream`): for any data like images and PDFs.
+- **Character streams** (`Reader`/`Writer`, `FileReader`, `BufferedReader`): for text.
+
+**Modern way: NIO.2 (`java.nio.file`)** - short and safe:
+```java
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+
+Path path = Paths.get("notes.txt");
+
+Files.write(path, List.of("line 1", "line 2"), StandardCharsets.UTF_8);          // write
+Files.write(path, List.of("line 3"), StandardOpenOption.APPEND);                 // append
+List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);           // read
+String all = Files.readString(path);                                             // Java 11+
+boolean exists = Files.exists(path);
+Files.copy(path, Paths.get("backup.txt"), StandardCopyOption.REPLACE_EXISTING);
+Files.delete(path);
+```
+**Classic way with buffering and try-with-resources**
+```java
+try (BufferedReader br = new BufferedReader(new FileReader("notes.txt"));
+     BufferedWriter bw = new BufferedWriter(new FileWriter("copy.txt"))) {
+    String line;
+    while ((line = br.readLine()) != null) {
+        bw.write(line);
+        bw.newLine();
+    }
+} catch (IOException e) {
+    e.printStackTrace();
+}
+```
+**Handy classes**: `File` (path info: exists, length, listFiles), `Scanner` (read text), `PrintWriter`, `Files.walk()` and `Files.list()` (folders).
+All of this is how the CodeAlpha projects save grades and portfolios. Always use try-with-resources and handle `IOException`.
+===
+
+Q: What is serialization in Java?
+ALT: what is the serializable interface
+ALT: what is the transient keyword
+ALT: what is serialversionuid
+ALT: how to save an object to a file
+ALT: what is deserialization
+A:
+**Serialization** converts an object into a stream of bytes so it can be saved to a file, sent over a network or stored in a database. **Deserialization** rebuilds the object from those bytes.
+
+A class opts in by implementing the marker interface `Serializable`.
+```java
+import java.io.*;
+
+class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
+    String name;
+    int marks;
+    transient String password;     // transient fields are NOT saved
+    Student(String name, int marks, String password) {
+        this.name = name; this.marks = marks; this.password = password;
+    }
+}
+
+// Save
+try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("student.ser"))) {
+    out.writeObject(new Student("Ali", 85, "secret"));
+}
+// Load
+try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("student.ser"))) {
+    Student s = (Student) in.readObject();
+    System.out.println(s.name + " " + s.marks + " " + s.password);   // Ali 85 null
+}
+```
+**Key points**
+- `transient` skips a field; `static` fields are not serialized either.
+- `serialVersionUID` is a version number; if it changes after you modify the class, loading old data fails with `InvalidClassException`.
+- All fields of a serializable class must also be serializable (or transient).
+- Security warning: never deserialize untrusted data.
+**Modern alternatives**: JSON (Jackson, Gson) or Protocol Buffers, which are readable, language-neutral and safer.
+===
+
+Q: What is JDBC in Java and how do I connect to a database?
+ALT: explain jdbc steps
+ALT: what is preparedstatement
+ALT: difference between statement and preparedstatement
+ALT: how to connect java to mysql
+ALT: what is sql injection
+ALT: what is a connection pool
+A:
+**JDBC (Java Database Connectivity)** is the standard API for talking to relational databases (MySQL, PostgreSQL, Oracle, SQLite...) from Java.
+
+**Steps**
+1. Add the database's JDBC driver (a JAR or Maven dependency).
+2. Open a `Connection` using a URL, user and password.
+3. Create a `PreparedStatement` with your SQL.
+4. Execute it (`executeQuery` for SELECT, `executeUpdate` for INSERT/UPDATE/DELETE).
+5. Read the `ResultSet`.
+6. Close everything (try-with-resources does it for you).
+
+```java
+String url = "jdbc:mysql://localhost:3306/school";    // example URL
+try (Connection con = DriverManager.getConnection(url, "user", "password")) {
+
+    // INSERT
+    String insert = "INSERT INTO students(name, marks) VALUES (?, ?)";
+    try (PreparedStatement ps = con.prepareStatement(insert)) {
+        ps.setString(1, "Ali");
+        ps.setInt(2, 85);
+        ps.executeUpdate();
+    }
+
+    // SELECT
+    try (PreparedStatement ps = con.prepareStatement("SELECT name, marks FROM students WHERE marks > ?")) {
+        ps.setInt(1, 70);
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                System.out.println(rs.getString("name") + " " + rs.getInt("marks"));
+            }
+        }
+    }
+} catch (SQLException e) {
+    e.printStackTrace();
+}
+```
+**Statement vs PreparedStatement**: always prefer `PreparedStatement`. It uses `?` placeholders, is faster when reused, and **prevents SQL injection** (an attack where user input changes your query).
+**Transactions**: `con.setAutoCommit(false);` then `con.commit()` or `con.rollback()`.
+**Connection pools** (HikariCP) reuse connections for speed. ORMs such as Hibernate build on top of JDBC.
+===
+
+Q: How does networking work in Java?
+ALT: what are sockets in java
+ALT: how to create a client server program in java
+ALT: what is serversocket
+ALT: tcp vs udp in java
+A:
+Java's `java.net` package lets programs communicate over a network.
+
+**Socket programming (TCP)**: a **ServerSocket** waits for connections; a **Socket** is one end of a connection. Each side reads and writes streams.
+
+```java
+// Server
+try (ServerSocket server = new ServerSocket(5000)) {
+    System.out.println("Waiting...");
+    try (Socket client = server.accept();
+         BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+         PrintWriter out = new PrintWriter(client.getOutputStream(), true)) {
+        String msg = in.readLine();
+        out.println("Server got: " + msg);
+    }
+}
+
+// Client
+try (Socket socket = new Socket("localhost", 5000);
+     PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+     BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+    out.println("Hello");
+    System.out.println(in.readLine());
+}
+```
+For many clients, start a new thread (or use a thread pool) for each accepted connection.
+
+**TCP vs UDP**: TCP (`Socket`) is reliable and ordered; UDP (`DatagramSocket`) is faster but may lose or reorder packets.
+**URL / HTTP**: use `java.net.http.HttpClient` (Java 11+) to call web APIs; ask me "how do I call a REST API from Java".
+===
